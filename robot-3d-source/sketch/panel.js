@@ -101,6 +101,7 @@ export function createSketchPanel(root, hooks) {
           offset=next+1;
         }
         const cursor=Math.min(editor.value.length,offset+error.column-1);
+        hooks.revealEditor();
         editor.focus();
         editor.setSelectionRange(cursor,cursor);
         const lineHeight=parseFloat(getComputedStyle(editor).lineHeight);

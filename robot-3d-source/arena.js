@@ -7,6 +7,7 @@ import {makeArenaLights,SpinCalibration,prepareCalibrationPose} from './arena-ca
 import {addArenaLighting} from './arena-lighting.js';
 import {insideArena,placeDrive} from './arena-placement.js';
 import {createSketchPanel} from './sketch/panel.js';
+import {setupArenaPanels} from './arena-panels.js';
 
 export function createArena({carModel}){
 const courses={standard:createCourse(),dextron:createDextronCourse()};let course=courses.standard;
@@ -218,7 +219,9 @@ function addTrailPoint(){
 
 let sketchStatus={state:'editing',busy:false};
 let appliedSnapshot=null;
+const panels=setupArenaPanels(page);
 const sketch=createSketchPanel(page,{
+  revealEditor:panels.showEditor,
   scenery:()=>({style:styleSelect.value,lights:lightSettings,pose:{x:drive.x,z:drive.z,heading:drive.heading}}),
   mode:codeMode=>{
     appliedSnapshot=null;
@@ -226,7 +229,10 @@ const sketch=createSketchPanel(page,{
     reset();
     if(booted) paintMat();
     updateUI();
-    if(codeMode) activatePanel('code');
+    if(codeMode) {
+      activatePanel('code');
+      if (!matchMedia('(max-width: 960px)').matches) panels.showEditor();
+    }
   },
   exampleArena:style=>{
     styleSelect.value=style;
@@ -262,7 +268,10 @@ page.addEventListener('keydown',event=>{if(event.key==='Escape'&&dragState){even
 styleSelect.addEventListener('change',()=>{reset();if(booted)paintMat();});
 document.querySelector('#arenaSpeed').addEventListener('input',e=>{drive.cruise=Number(e.target.value);number('#arenaSpeedValue',`${drive.cruise.toFixed(2)} m/s`);});
 document.querySelector('#arenaTrail').addEventListener('change',e=>{if(booted)trailLine.visible=e.target.checked;});
-document.querySelectorAll('[data-arena-panel-tab]').forEach(button=>button.addEventListener('click',()=>activatePanel(button.dataset.arenaPanelTab)));
+document.querySelectorAll('[data-arena-panel-tab]').forEach(button=>button.addEventListener('click',()=>{
+  activatePanel(button.dataset.arenaPanelTab);
+  if(button.dataset.arenaPanelTab==='code') panels.showEditor();
+}));
 document.querySelector('#arenaLightTarget').addEventListener('change',syncLightControls);
 document.querySelector('#arenaLightPreset').addEventListener('change',e=>{if(e.target.value!=='custom')changeLight('color',e.target.value);});
 document.querySelector('#arenaLightColor').addEventListener('input',e=>changeLight('color',e.target.value));

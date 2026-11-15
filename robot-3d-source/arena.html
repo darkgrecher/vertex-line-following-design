@@ -1,13 +1,10 @@
 <section id="arenaPage" class="arena-page" hidden aria-label="Line-following arena simulation">
-  <div class="arena-stage">
-    <div id="arenaViewport"></div>
-    <div id="arenaPlacementHint" class="arena-placement-hint" hidden>Release to place · Esc to cancel</div>
-    <div class="arena-caption"><div class="eyebrow" id="arenaCourseKicker">CONNECTED ARENA / FOUR SURFACES</div><h2 id="arenaCourseTitle">One connected challenge.</h2><p id="arenaCourseDescription">Solid ↔ dashed · black ↔ white · one continuous lap</p></div>
-    <div id="arenaCalHUD" class="arena-cal-hud" hidden><span id="arenaCalHUDText">Calibrating 0° / 360°</span><div><i id="arenaCalHUDBar"></i></div></div><div class="arena-run-badge" id="arenaStatus" role="status" aria-live="polite">Ready</div>
-    <nav class="arena-camera" aria-label="Arena camera"><button data-arena-view="overview" class="active">Overview</button><button data-arena-view="top">Top down</button><button data-arena-view="follow">Follow car</button></nav>
-    <div class="arena-gesture">Drag to orbit · Scroll to zoom · Space to pause</div>
-  </div>
-  <aside class="arena-sidebar" aria-label="Arena simulation controls"><div class="arena-side-tabs" role="tablist" aria-label="Arena settings"><button data-arena-panel-tab="drive" role="tab" aria-selected="true" class="active">Drive</button><button data-arena-panel-tab="lighting" role="tab" aria-selected="false">Lighting</button><button data-arena-panel-tab="calibration" role="tab" aria-selected="false">Calibration</button><button data-arena-panel-tab="code" role="tab" aria-selected="false">Code</button></div><div class="arena-controller"><label for="arenaController">Controller</label><select id="arenaController"><option value="builtin">Built-in controller</option><option value="sketch">Arduino sketch</option></select></div><div class="arena-panel-scroll"><div class="arena-panel" data-arena-panel="drive">
+  <aside class="arena-sidebar arena-dock" id="arenaControlsDock" aria-label="Arena simulation controls">
+    <div class="arena-dock-bar">
+      <strong>Controls</strong>
+      <button type="button" data-arena-toggle="controls" aria-expanded="true" aria-controls="arenaControlBody">Collapse controls</button>
+    </div>
+    <div id="arenaControlBody" class="arena-dock-body"><div class="arena-side-tabs" role="tablist" aria-label="Arena settings"><button data-arena-panel-tab="drive" role="tab" aria-selected="true" class="active">Drive</button><button data-arena-panel-tab="lighting" role="tab" aria-selected="false">Lighting</button><button data-arena-panel-tab="calibration" role="tab" aria-selected="false">Calibration</button><button data-arena-panel-tab="code" role="tab" aria-selected="false">Code</button></div><div class="arena-controller"><label for="arenaController">Controller</label><select id="arenaController"><option value="builtin">Built-in controller</option><option value="sketch">Arduino sketch</option></select></div><div class="arena-panel-scroll"><div class="arena-panel" data-arena-panel="drive">
     <div class="arena-control-section"><div class="section-title">ARENA SETUP <small id="arenaDimensions">Illustrative scale</small></div>
       <label class="arena-field" for="arenaStyle">Arena course</label>
       <select id="arenaStyle"><option value="dextron" selected>Dextron arena / photo-based</option><option value="combined">Combined arena / all four sections</option><option value="black-solid">Black solid line / white background</option><option value="black-dashed">Black dashed line / white background</option><option value="white-solid">White solid line / black background</option><option value="white-dashed">White dashed line / black background</option></select>
@@ -49,16 +46,9 @@
     </select>
     <div class="sketch-actions"><button id="sketchLoadExample">Load example</button><button id="sketchUseExampleArena">Use example arena</button></div>
     <p class="arena-model-note" id="sketchExampleHint">Examples target Arduino-ESP32 3.x.</p>
-    <div id="sketchEditorBox">
-      <div class="sketch-actions">
-        <button id="sketchOpen">Open .ino</button><button id="sketchSave">Save .ino</button>
-        <button id="sketchExpand" aria-expanded="false">Expand editor</button>
-        <input id="sketchFile" type="file" accept=".ino" hidden>
-      </div>
-      <div class="sketch-editor">
-        <pre id="sketchLines" aria-hidden="true">1</pre>
-        <textarea id="sketchSource" aria-label="Arduino sketch source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="131072"></textarea>
-      </div>
+    <div class="sketch-actions">
+      <button id="sketchOpen">Open .ino</button><button id="sketchSave">Save .ino</button>
+      <input id="sketchFile" type="file" accept=".ino" hidden>
     </div>
     <p id="sketchDraftStatus" role="status" class="sketch-draft"></p>
     <div class="sketch-actions">
@@ -122,7 +112,33 @@
     </details>
     <button id="sketchReplay">Export run data</button>
   </section>
-</div></div><div class="arena-run-footer"><div class="arena-run-controls"><button id="arenaStart" class="arena-primary">Start run ▶</button><button id="arenaReset">Reset ↺</button></div></div>  </aside>
+</div></div><div class="arena-run-footer"><div class="arena-run-controls"><button id="arenaStart" class="arena-primary">Start run ▶</button><button id="arenaReset">Reset ↺</button></div></div>    </div>
+  </aside>
+  <div class="arena-splitter" data-arena-resize="controls" role="separator" aria-label="Resize controls panel" aria-controls="arenaControlsDock" aria-orientation="vertical" tabindex="0"></div>
+  <div class="arena-stage">
+    <div id="arenaViewport"></div>
+    <div id="arenaPlacementHint" class="arena-placement-hint" hidden>Release to place · Esc to cancel</div>
+    <div class="arena-caption"><div class="eyebrow" id="arenaCourseKicker">CONNECTED ARENA / FOUR SURFACES</div><h2 id="arenaCourseTitle">One connected challenge.</h2><p id="arenaCourseDescription">Solid ↔ dashed · black ↔ white · one continuous lap</p></div>
+    <div id="arenaCalHUD" class="arena-cal-hud" hidden><span id="arenaCalHUDText">Calibrating 0° / 360°</span><div><i id="arenaCalHUDBar"></i></div></div><div class="arena-run-badge" id="arenaStatus" role="status" aria-live="polite">Ready</div>
+    <nav class="arena-camera" aria-label="Arena camera"><button data-arena-view="overview" class="active">Overview</button><button data-arena-view="top">Top down</button><button data-arena-view="follow">Follow car</button></nav>
+    <div class="arena-gesture">Drag to orbit · Scroll to zoom · Space to pause</div>
+  </div>
+  <div class="arena-splitter" data-arena-resize="editor" role="separator" aria-label="Resize code editor panel" aria-controls="arenaEditorDock" aria-orientation="vertical" tabindex="0" hidden></div>
+  <aside class="arena-editor-dock arena-dock" id="arenaEditorDock" aria-label="Arduino code editor" data-collapsed>
+    <div class="arena-dock-bar">
+      <strong>Code editor</strong>
+      <button type="button" data-arena-toggle="editor" aria-expanded="false" aria-controls="arenaEditorBody">Show code editor</button>
+    </div>
+    <div id="arenaEditorBody" class="arena-dock-body" hidden>
+      <div id="sketchEditorBox">
+        <button id="sketchExpand" type="button" aria-expanded="false">Expand editor</button>
+        <div class="sketch-editor">
+          <pre id="sketchLines" aria-hidden="true">1</pre>
+          <textarea id="sketchSource" aria-label="Arduino sketch source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="131072"></textarea>
+        </div>
+      </div>
+    </div>
+  </aside>
 </section>
 
 <dialog id="dextronReferenceDialog" class="dextron-reference-dialog" aria-labelledby="dextronReferenceTitle"><div><strong id="dextronReferenceTitle">Dextron arena · your reference photo</strong><button id="closeDextronReference" aria-label="Close Dextron reference">×</button></div><img id="dextronReferenceImage" alt="User-supplied Dextron arena reference showing contrasting areas, a circle, right-angle turns, dashed line and a curved white loop"><p>Native 3D layout reconstructed from this angled photo; dimensions are illustrative.</p></dialog>

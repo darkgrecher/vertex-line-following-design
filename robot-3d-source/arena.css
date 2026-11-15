@@ -40,3 +40,115 @@
 #sketchReplaceDraft{padding:18px;border:1px solid #85e2c54a;border-radius:9px;background:#122125;color:#e0f1e8}
 #sketchReplaceDraft::backdrop{background:#0008}
 #sketchReplaceDraft .sketch-actions{margin-top:14px}
+
+.arena-page {
+  --arena-controls-size: 300px;
+  --arena-editor-size: 42px;
+  --arena-controls-gutter: 10px;
+  --arena-editor-gutter: 0px;
+  position: relative;
+  grid-template-columns: var(--arena-controls-size) var(--arena-controls-gutter) minmax(0,1fr) var(--arena-editor-gutter) var(--arena-editor-size);
+  grid-template-rows: minmax(0,1fr);
+  grid-template-areas: "controls left-handle stage right-handle editor";
+}
+.arena-stage { grid-area: stage; }
+.arena-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #111e21;
+  border: 0;
+}
+#arenaControlsDock { grid-area: controls; }
+#arenaEditorDock { grid-area: editor; }
+.arena-dock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 9px 10px;
+  border-bottom: 1px solid #ffffff14;
+  font-size: 12px;
+  color: #d7e9e0;
+}
+.arena-dock-bar button, #sketchExpand {
+  border: 1px solid #85e2c54a;
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: #85e2c512;
+  color: #bce8cd;
+  font-size: 11px;
+}
+.arena-dock-bar button:hover, #sketchExpand:hover { background: #85e2c527; }
+.arena-dock[data-collapsed] .arena-dock-bar {
+  justify-content: center;
+  padding: 8px 4px;
+  border-bottom: 0;
+}
+.arena-dock[data-collapsed] strong { display: none; }
+.arena-dock[data-collapsed] .arena-dock-bar button {
+  writing-mode: vertical-rl;
+  padding: 10px 6px;
+  white-space: nowrap;
+}
+.arena-dock-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.arena-splitter {
+  position: relative;
+  background: #101b1e;
+  border-inline: 1px solid #ffffff0e;
+  cursor: col-resize;
+  touch-action: none;
+}
+.arena-splitter[data-arena-resize="controls"] { grid-area: left-handle; }
+.arena-splitter[data-arena-resize="editor"] { grid-area: right-handle; }
+.arena-splitter::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 28px;
+  border-radius: 3px;
+  background: #8eaaa2;
+  transform: translate(-50%,-50%);
+}
+.arena-splitter:hover, .arena-splitter:focus-visible, .arena-resizing .arena-splitter:focus { background: #24433c; }
+.arena-splitter:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+.arena-resizing, .arena-resizing * { cursor: col-resize !important; user-select: none; }
+#sketchEditorBox {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  min-width: 0;
+  padding: 10px;
+}
+#sketchExpand { align-self: flex-end; }
+#sketchEditorBox .sketch-editor { flex: 1; height: auto; }
+@media (max-width: 960px) {
+  .arena-page {
+    grid-template-columns: 42px minmax(0,1fr) 42px;
+    grid-template-areas: "controls stage editor";
+  }
+  .arena-dock:not([data-collapsed]), .arena-splitter {
+    position: absolute;
+    inset-block: 0;
+    z-index: 3;
+  }
+  #arenaControlsDock:not([data-collapsed]) { left: 0; width: var(--arena-controls-size); box-shadow: 8px 0 24px #0007; }
+  #arenaEditorDock:not([data-collapsed]) { right: 0; width: var(--arena-editor-size); box-shadow: -8px 0 24px #0007; }
+  .arena-splitter[data-arena-resize="controls"] { grid-area: auto; left: var(--arena-controls-size); width: 10px; }
+  .arena-splitter[data-arena-resize="editor"] { grid-area: auto; right: var(--arena-editor-size); width: 10px; }
+  #arenaControlBody .arena-panel[data-arena-panel="drive"] { display: block; }
+}

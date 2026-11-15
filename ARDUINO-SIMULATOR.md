@@ -2,6 +2,8 @@
 
 Open `line-following-car-3d.html`, choose **Arena simulation**, then open **Code**. Paste a sketch or use **Open .ino**. **Expand editor** gives you more room. Select **Validate sketch** to check the supported language and click a diagnostic to jump to its location.
 
+The Arena tabs and controls are on the left, and the sketch editor is on the right. Drag the narrow divider beside either panel to set its width. The buttons at the top of each panel collapse it and leave a tab on the edge to reopen it. You can also focus a divider and resize with the arrow keys. On smaller screens, one panel opens over the Arena at a time.
+
 In **Virtual hardware**, select the Arduino-ESP32 API version used in your sketch. Choose the IR interface that matches the behavior you want to test. **Run sketch** activates the Arduino sketch controller and runs `setup()` followed by repeated calls to `loop()`. The Serial Monitor, sensor and GPIO activity, and variable watches show what happens during the run.
 
 Pause before dragging the car. Resuming keeps the sketch’s variables, clock, and pending delays. **Restart sketch** starts from the current position with fresh variables and pins. **Reset** returns the car to the course start. Edits during a run apply when you restart. **Save .ino** saves the editor draft.
