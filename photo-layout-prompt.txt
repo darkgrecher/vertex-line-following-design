@@ -1,0 +1,45 @@
+Generated with the built-in image tool using the four supplied car photos.
+
+Initial prompt:
+Use case: scientific-educational
+Asset type: accurate photo-informed labeled component placement sheet for user's existing DIY line-following robot.
+Use the FOUR input photographs as references of the SAME physical robot. Image 1 = primary TOP placement and empty ESP32 socket reference; Image 2 = oblique construction reference; Image 3 = battery-under-deck closeup, NOT proof of voltage or connection topology; Image 4 = primary UNDERSIDE reference for FIVE sensors, FRONT ball caster and two rear motors. Create a fresh clean educational product illustration faithful to this robot, not the earlier generic car.
+Canvas landscape, high resolution, clean white background, restrained teal and amber callouts, readable black English labels, generously spaced leader lines. Title exactly "YOUR LINE-FOLLOWING CAR". Subtitle exactly "Photo-based layout • ESP32 + TB6612 • not to scale".
+Two coordinated panels: larger TOP VIEW left, UNDERSIDE VIEW right, both FRONT pointing UP. Clear FRONT arrows on both. In underside panel set orientation so front remains at top; left/right symmetry is fine. Render realistic physical brown perfboards with hole grids, a silver metal ruler as the central long narrow spine, black chunky rubber tires with white hubs and small DC gearmotors at the REAR. Preserve the long T-shaped layout from photos: wide thin front perfboard crossbar, long exposed central metal ruler arm, rectangular raised rear control perfboard, short wider lower rear motor platform, exactly two rear driven wheels, exactly ONE steel ball caster fixed beneath the exposed FRONT arm between crossbar and main electronics. DO NOT move caster to rear. DO NOT replace structure with a solid rectangular plastic/carbon chassis. DO NOT shorten the long arm arbitrarily. Hide dust and incidental tabletop clutter, retain DIY board construction.
+Front sensor: blue narrow PCB across UNDER SIDE of the front perfboard crossbar, exactly FIVE evenly spaced optical sensing stations facing DOWN at floor; top panel shows perfboard BACK only and points to a dashed/ghosted indication beneath it, underside panel clearly reveals five sensing stations matching photo 4. No forward-facing headlight sensors, no 8-sensor board.
+Main deck: brown rectangular upper perfboard, user-declared ESP32 board at central existing two socket rows. Photos show controller REMOVED. Show a semitransparent ESP32 development board aligned over the socket footprint in TOP VIEW, and label explicitly "ESP32 — shown fitted in empty sockets". Give this proposed ESP32 a realistic silver RF shield, antenna, two pin rows, but do not assert exact variant or pin count. Do not add Arduino or a second controller. Preserve small RED TB6612 driver breakout near rear-left/middle as shown in photo1, black rocker switch left of red board, unidentified 3-pin TO-220-shaped component just to right of red board, two black pushbuttons at rear-right of upper perfboard, multicolored sensor cable routed along arm then into front of upper board. No redesigned electrical schematic.
+Beneath the raised main deck show the silver rectangular phone-style battery pack(s) visible in photo3, no claimed count, voltage, capacity, wiring topology, or charging suitability. Use broad label "Battery pack(s) beneath deck". Rear underside view should show two individual DC gearmotors, one adjacent to each wheel, and perfboard platform with wiring, not duplicate batteries or extra wheels. Do not draw invented electronic components or wall sensors.
+Numbered labels between both views, readable and only anchored to correct part:
+"1  Five IR sensors — underneath"
+"2  Front ball caster"
+"3  Metal ruler spine"
+"4  ESP32 — shown fitted in empty sockets"
+"5  TB6612 motor driver"
+"6  Power switch"
+"7  Two pushbuttons"
+"8  Battery pack(s) beneath deck"
+"9  Two gearmotors + rear wheels"
+"10  Three-pin power component — ID unconfirmed"
+Keep label5 qualified by small footer "Controller and driver types supplied by you; exact variants unverified."
+Footer in clear small text, no lengthy paragraphs:
+"Placement guide only — wiring is not verified."
+"Measure full length, wheel-to-wheel width and height against the 200 mm limit."
+"No wall-distance sensor is visible in these photos."
+Do not use nominal dimensions, suggest the current car is confirmed compliant, invent button functions, include pin wiring, claim regulator type, add walls or arena tracks. Priority: preserve physical layout of actual user's car and clearly distinguish proposed ESP32 placement from photographed installed parts.
+
+Annotation revision:
+Edit this photo-based robot placement sheet. Keep the physical robot illustrations, title, subtitle, white/teal/amber styling, ESP32 ghosted in its original socket footprint, exactly five front sensors, front caster, long ruler spine, two rear wheels, bottom notes, and the central list of ten labeled parts.
+Fix the annotation system completely: REMOVE EVERY thin orange leader line, every orange end dot, and remove the separate left floating "Front sensor PCB..." callout box. Do not leave fragments of leaders. Keep the central list as a tidy LEGEND with the existing numbered circles 1–10 and exact existing text, no lines touching this list.
+Then add small readable amber numbered round BADGES directly on or immediately adjacent to corresponding physical objects, independent of the legend, with the same 1–10 numbers. Badge positions in TOP VIEW:
+1 on the dashed front sensor footprint beneath the front crossbar.
+2 immediately to right of the silver ball-caster housing on the long exposed arm above the electronics.
+3 on the bare silver ruler spine just below the caster and above main deck, so it distinguishes ruler from caster.
+4 at top-left corner of semitransparent ESP32 board.
+5 at center of small RED driver breakout in the lower-left/middle of main deck.
+6 adjacent to the black ROCKER SWITCH at lower-left main deck.
+7 above the TWO PUSHBUTTONS together at lower-right main deck.
+8 on the visible SILVER BATTERY under rear edge of deck.
+9 beside the left REAR WHEEL/GEARMOTOR assembly, outside the electronics.
+10 directly on or adjacent to the isolated BLACK THREE-LEGGED POWER COMPONENT with silver tab between red driver and pushbuttons.
+UNDERSIDE VIEW add only 1 beside the blue FIVE sensor board at top, 2 beside silver BALL caster, 3 beside metal RULER below caster, 8 beside battery at bottom, and 9 beside each of the two rear GEARMOTORS. No other badges or lines in underside view. Badges must not obscure essential shapes, sensor count, leg counts, or buttons. Numbered object badges match the legend. No invented parts, no arrows except FRONT arrows. Overall goal: clean unambiguous match-by-number legend instead of confusing leader lines.
+

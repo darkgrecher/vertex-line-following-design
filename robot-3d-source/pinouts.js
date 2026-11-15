@@ -1,0 +1,35 @@
+// Board silkscreen names/order from the user's supplied ESP-WROOM-32
+// development-board diagram: component side, antenna up / USB down.
+export const esp32Left=['3V3','EN','SP','SN','G34','G35','G32','G33','G25','G26','G27','G14','G12','GND','G13','SD2','SD3','CMD','5V'];
+export const esp32Right=['GND','G23','G22','TXD','RXD','G21','GND','G19','G18','G5','G17','G16','G4','G0','G2','G15','SD1','SD0','CLK'];
+export const oledPins=['GND','VCC','SCL','SDA']; // User-confirmed order.
+const espSource='https://documentation.espressif.com/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html';
+const regulatorSource='https://www.st.com/resource/en/datasheet/l78.pdf';
+const pinColor=name=>['GND'].includes(name)?'#8bbde0':['3V3','5V','VCC'].includes(name)?'#ffbd69':['SD0','SD1','SD2','SD3','CMD','CLK'].includes(name)?'#d8a381':'#8de0c0';
+const aliases={SP:'GPIO36 · input',SN:'GPIO39 · input',G34:'GPIO34 · input',G35:'GPIO35 · input',TXD:'GPIO1 · UART TX',RXD:'GPIO3 · UART RX',G22:'GPIO22 · SCL',G21:'GPIO21 · SDA',SD2:'GPIO9 · flash',SD3:'GPIO10 · flash',CMD:'GPIO11 · flash',SD1:'GPIO8 · flash',SD0:'GPIO7 · flash',CLK:'GPIO6 · flash',EN:'Reset / enable','3V3':'3.3 V','5V':'5 V',GND:'Ground'};
+const svgText=(x,y,text,size=15,color='#dce9e1',anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="ui-monospace,Consolas,monospace" font-size="${size}" fill="${color}">${text}</text>`;
+export function pinDiagram(kind){
+if(kind==='buttons'){
+let circuits='';for(const [i,gpio]of [32,33].entries()){
+const x=160+i*300;
+circuits+=`${svgText(x,24,i===0?'LEFT / CAL1':'RIGHT / CAL2',17,'#b9ead5')}${svgText(x,59,'ESP32 3V3',15,'#ffbd69')}<path d="M${x} 68v16m0 56v32h80m-80 0v34m0 40v24" fill="none" stroke="#b1c9bd" stroke-width="3"/><rect x="${x-10}" y="84" width="20" height="56" rx="3" fill="#c0b18b" stroke="#ead9af"/>${svgText(x-18,117,'10 kΩ',15,'#eddbb1','end')}<circle cx="${x}" cy="172" r="5" fill="#85e2c5"/>${svgText(x+78,160,`GPIO${gpio}`,16,'#85e2c5')}<circle cx="${x}" cy="206" r="4" fill="#b1c9bd"/><circle cx="${x}" cy="246" r="4" fill="#b1c9bd"/><path d="M${x} 246l17-34m-29 58h24m-20 6h16m-12 6h8" fill="none" stroke="#b1c9bd" stroke-width="3"/>${svgText(x-18,230,'Button',13,'#b1c9bd','end')}${svgText(x,305,'GND',15,'#8bbde0')}`;
+}
+return {title:'Calibration buttons · GPIO32 / GPIO33',status:'Two proposed future-calibration inputs · 10 kΩ pull-ups',note:'Each normally open button joins its GPIO signal node to GND when pressed. Each signal node has its own 10 kΩ resistor to ESP32 3V3.',diagram:`<svg viewBox="0 0 620 360" role="img" aria-label="Left button GPIO32 and right button GPIO33: each signal has a 10 kilohm pull-up to 3.3 volts and a normally open switch to ground">${circuits}${svgText(310,344,'Released = HIGH · Pressed = LOW',16,'#b9ead5')}</svg>`,footer:'Use GPIO32 and GPIO33 as INPUTs with the shown external pull-ups. Add software debounce, for example 20–50 ms, when calibration code is written. On a four-leg tactile switch, two legs may already be internally joined: use opposite contact groups and verify the actual pairs with a continuity meter. Pull-ups use 3V3; battery positive and 5 V are not connected to these GPIOs. <a href="https://documentation.espressif.com/esp32_datasheet_en.html" target="_blank" rel="noopener">ESP32 GPIO reference ↗</a>'};
+}
+if(kind==='esp32'){
+let rows='';
+for(let i=0;i<19;i++){
+const y=102+i*28;
+for(const side of ['left','right']){
+const name=(side==='left'?esp32Left:esp32Right)[i],left=side==='left',x=left?205:415,tx=left?187:453,anchor=left?'end':'start';
+rows+=`<rect x="${x}" y="${y-9}" width="20" height="10" rx="2" fill="${pinColor(name)}"/>${svgText(tx,y-1,name,14,pinColor(name),anchor)}${svgText(tx,y+11,aliases[name]||name.replace(/^G(?=\d)/,'GPIO'),9,'#91a89e',anchor)}`;
+}
+}
+return {title:'ESP-WROOM-32 · 38 pins',status:'Pin order matched to your supplied diagram',note:'Component side facing you, antenna at the top and USB at the bottom. Board labels match your image; GPIO aliases appear beneath them. In the 3D model the USB connector points left.',diagram:`<svg viewBox="0 0 620 700" role="img" aria-label="User-supplied ESP-WROOM-32 pinout: two rows of nineteen pins"><rect x="226" y="45" width="188" height="605" rx="14" fill="#1e3033" stroke="#75958a"/><rect x="251" y="55" width="138" height="53" rx="5" fill="#253836"/>${svgText(320,86,'ANTENNA',13,'#d7c795')}<rect x="247" y="143" width="145" height="178" rx="5" fill="#96aaa6"/>${svgText(320,216,'ESP-WROOM-32',15,'#243a32')}${svgText(320,244,'38 PIN',13,'#365246')}<rect x="280" y="609" width="80" height="49" rx="5" fill="#94aaa8"/>${svgText(320,640,'USB',15,'#203c34')}${svgText(135,45,'LEFT · 19 pins',12)}${svgText(487,45,'RIGHT · 19 pins',12)}${rows}${svgText(320,687,'COMPONENT SIDE / USB BELOW',11,'#9bb6aa')}</svg>`,footer:`Pin order and board-label spellings follow your supplied image. SD0–SD3, CMD and CLK are flash-related pins. GPIO34–39 are input-only. <a href="${espSource}" target="_blank" rel="noopener">Espressif GPIO reference ↗</a>`};
+}
+if(kind==='oled'){
+let pins='';for(let i=0;i<4;i++){const x=145+i*110;pins+=`<rect x="${x-6}" y="58" width="12" height="65" rx="2" fill="#cba766"/>${svgText(x,34,oledPins[i],20,pinColor(oledPins[i]))}`;}
+return {title:'0.96-inch OLED · 4 pins',status:'Pin order confirmed by you',note:'Screen facing you, four-pin header at the top. Left to right: GND, VCC, SCL, SDA.',diagram:`<svg viewBox="0 0 620 470" role="img" aria-label="OLED header left to right: GND VCC SCL SDA">${pins}<rect x="85" y="108" width="450" height="317" rx="12" fill="#235286" stroke="#759ab8"/><circle cx="106" cy="128" r="7" fill="#a0adb0"/><circle cx="514" cy="128" r="7" fill="#a0adb0"/><rect x="115" y="156" width="390" height="220" rx="8" fill="#07111b"/>${svgText(310,211,'READY',36,'#f3d746')}${svgText(310,270,'128 × 64 OLED',25,'#4dc2fb')}${svgText(310,311,'I2C / IIC',20,'#4dc2fb')}${svgText(310,456,'GND = ground · VCC = power · SCL = clock · SDA = data',12,'#b2c7bc')}</svg>`,footer:'The power pin label is VCC. The permitted supply voltage depends on your exact OLED module. This is a pin identification diagram, not the car wiring.'};
+}
+return {title:'7805 regulator · 3 pins',status:'TO-220 package reference',note:'Front marked face toward you, metal tab above, leads pointing down. Left to right: IN, GND, OUT.',diagram:`<svg viewBox="0 0 620 440" role="img" aria-label="7805 front face: input, ground, output"><rect x="220" y="22" width="180" height="105" rx="5" fill="#b3c0bc"/><circle cx="310" cy="65" r="17" fill="#152529"/><rect x="205" y="110" width="210" height="170" rx="9" fill="#263b3e" stroke="#7d9389"/>${svgText(310,202,'7805',36)}<path d="M250 280v77M310 280v77M370 280v77" stroke="#bac9c1" stroke-width="12"/>${svgText(250,393,'1 · IN',19,'#ffbd69')}${svgText(310,426,'2 · GND',19,'#8bbde0')}${svgText(370,393,'3 · OUT',19,'#8de0c0')}</svg>`,footer:`Package orientation matters. <a href="${regulatorSource}" target="_blank" rel="noopener">ST L78 datasheet ↗</a>`};
+}

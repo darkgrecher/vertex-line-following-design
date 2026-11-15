@@ -1,0 +1,39 @@
+Generation method: built-in image generation
+
+Initial prompt
+
+Use case: scientific-educational
+Asset type: labeled robot component-placement concept sheet.
+Create a polished, technically coherent product illustration explaining where all parts go on a small DIY autonomous line-following and left-wall-following competition robot. This is a proposed generic arrangement, not a verified CAD design. Crisp rendered physical components, clean pale background, dark readable typography, restrained teal and amber accents. Landscape composition at high resolution. Title text: "LINE + WALL FOLLOWER". Subtitle: "Proposed component layout • generic parts • not to scale".
+Two coordinated panels: large clear true top view on the left (front points UP) with numbered callouts; smaller 3/4 isometric assembled view at right with front clearly identifiable, plus small front underside inset so the downward-facing reflectance sensors are visible. Match component placement between views.
+Robot construction: a single low dark rounded rectangular DIY base plate. Overall proposed footprint including wheels and front sensor bar is about 180 mm wide x 180 mm long, below a 200 mm maximum envelope. Do NOT present dimensioned manufacturing drawings or guarantee fit. Show exactly TWO rubber drive wheels outside left and right sides aligned on the same transverse axis slightly behind the chassis middle, two individual small DC gearmotors immediately inside each wheel, plus one small rear underside ball caster. No front steering wheels, no four-wheel car.
+Place a wide eight-element IR reflectance array across the FRONT underside, lenses pointing DOWN toward the floor, ahead of drive axle, on a short adjustable mount. The top view uses a transparent/ghost edge to show that this board is below the plate; the underside inset clearly shows downward lenses. Put one compact left-facing distance sensor at the front-left edge, above the floor, with an unobstructed LEFT-facing beam. Put a separate compact forward-facing distance sensor on the front upper edge, with unobstructed forward beam. No ultrasonic discs or extra invented sensors. Central generic microcontroller board on standoffs. Dual motor-driver board behind/near central controller close to both motors. Small voltage regulator board alongside. Secured low flat battery pack on centerline in rear-middle area, balanced near drive axle, held by a visible strap. Accessible power switch and separate start button at rear right top. Compact tidy wiring, no pin-level electrical claims.
+Use neat leader lines with clear anchors, do not cross through labels. Left-panel component labels, use exactly these words and numbers:
+"1  IR line sensor array"
+"2  Left wall sensor"
+"3  Front distance sensor"
+"4  Controller board"
+"5  Dual motor driver"
+"6  Battery + retaining strap"
+"7  Voltage regulator"
+"8  Two gearmotors + drive wheels"
+"9  Rear ball caster (underneath)"
+"10  Power switch + start button"
+Keep the front UP arrow clear: "FRONT".
+At bottom show a simple small functional strip with three arrowed flows and exact words: "Sensors → Controller → Motor driver → Motors" and on a separate line "Battery → Power switch → Motor driver + Regulator". This is a functional overview, not wiring.
+Small design note: "Target footprint: 180 × 180 mm including wheels and sensors. Confirm with actual parts."
+Small second note: "Adjust sensor height and check bridge clearance."
+No prices, brand logos, suggested exact voltage, fabricated measurements, decorative car body shell, people, extra robot copies beyond two coordinated views and underside inset. Prioritize comprehensible placement and readable labels.
+
+Revision prompt
+
+Edit the provided robot layout sheet to match the user's actual parts. Preserve the polished white/teal/amber educational-sheet styling, two coordinated top and isometric robot views, the overall DIY two-wheel chassis concept, rear ball caster and readable numbered callouts. This is a component-placement concept, not a wiring diagram or verified manufacturing plan.
+REQUIRED CHANGES:
+1. Replace the generic large blue controller in EVERY view with a realistic slender black ESP32 development board with recognizable rectangular silver RF module, PCB antenna at one end, two rows of headers and a USB connector. Keep its antenna at an outer edge of the chassis with open clearance, not tucked under battery or metallic modules. Label callout 4 exactly "ESP32 controller".
+2. Replace the generic large green driver board in EVERY view with a small realistic TB6612 dual-DC-motor-driver breakout board. Label 5 exactly "TB6612 motor driver". Do not invent exact variant suffixes; user supplied TB6612FNC but suffix is unconfirmed.
+3. CRITICAL: Change the line sensor array to EXACTLY FIVE IR reflectance sensing positions across the front width, uniformly spaced, no sixth/seventh/eighth detector. In EVERY view represent a PCB whose optical emitter/detector faces point DOWN toward the floor, NOT forward like headlights. The FRONT UNDERSIDE inset should be a diagonal view looking upward at the board's underside, allowing five downward-facing sensing pairs to be counted. In top view show the back of the board or ghost through the front chassis edge, not upward-facing lenses. Callout 1 exactly "5-channel IR sensor array". Add brief nearby note "Faces downward".
+4. Show exactly two geared DC motors and exactly two rubber drive wheels on a common transverse axis, plus ONE rear ball caster. Preserve labels 8 and 9.
+5. Distinguish unconfirmed extra parts from the confirmed parts: keep the left wall sensor and front distance sensor as translucent amber ghosted modules with dashed outlines, with labels "2  Proposed left wall sensor" and "3  Optional front sensor". Small note "Distance sensors shown as proposed additions." Keep battery, regulator and switches as plausible provisional components. Subtitle exactly "Component placement concept • ESP32 + TB6612 • not to scale".
+6. Bottom functional flow first line exactly "5 IR sensors → ESP32 → TB6612 → 2 motors". Power flow line "Battery → Power switch → Driver + Regulator". Do not draw pin-level wiring or power pins. Title stays "LINE + WALL FOLLOWER". Footprint note "Target footprint: 180 × 180 mm. Verify with actual parts." Second note "Adjust sensor height and check bridge clearance."
+Do not add any new modules. Reflow callout typography to prevent overlaps. Match all repeated parts in the two main views.
+
