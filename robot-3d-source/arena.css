@@ -12,3 +12,31 @@
 
 
 .arena-placement-hint{position:absolute;left:50%;bottom:100px;transform:translateX(-50%);padding:10px 14px;border:1px solid #85e2c557;border-radius:8px;background:#102025ef;font-size:11px;color:#bcdfcc;white-space:nowrap;pointer-events:none}.arena-placement-controls{border-top:1px solid #ffffff12;margin-top:20px;padding-top:20px}.arena-placement-actions button{width:100%;font:inherit;font-size:11px;color:#bce8cd;border:1px solid #85e2c53a;background:#85e2c512;border-radius:6px;padding:9px}.arena-placement-controls .arena-speed-label{margin-top:16px}.arena-placement-controls button:disabled{opacity:.4;cursor:default}@media(max-width:550px){.arena-placement-hint{bottom:78px;font-size:9px;padding:8px}}
+.arena-controller{display:flex;gap:10px;align-items:center;padding:0 14px 10px;flex-shrink:0}
+.arena-controller label{font-size:11px;color:#abcdb9}
+.arena-controller select{min-width:0;padding:7px 8px}
+.sketch-panel{display:grid;gap:10px;font-size:12px}
+.sketch-panel .arena-model-note,.sketch-panel p{margin:0}
+.sketch-panel button{border:1px solid #85e2c54a;border-radius:6px;padding:6px 8px;background:#85e2c515;color:#bce8cd;font:inherit;cursor:pointer}
+.sketch-panel button:disabled{opacity:.4;cursor:default}
+.sketch-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.sketch-panel input[type=number],.sketch-panel input[type=text]{width:100%;padding:7px;color:#e2f0e8;background:#142629;border:1px solid #85e2c54a;border-radius:6px}
+.sketch-editor{display:flex;min-height:0;height:245px;border:1px solid #85e2c54a;border-radius:7px;background:#0b171a;overflow:hidden;margin-top:7px}
+.sketch-editor pre,.sketch-editor textarea{margin:0;padding:8px;font:12px/18px Consolas,monospace;border:0;tab-size:2}
+.sketch-editor pre{background:#142629;color:#a0beb1;text-align:right;overflow:hidden;min-width:2.75rem;flex-shrink:0}
+.sketch-editor textarea{flex:1;min-width:0;resize:none;background:transparent;color:#e6f3eb;outline-offset:-2px;overflow:auto}
+#sketchEditorBox.expanded{position:fixed;inset:4vh 4vw;z-index:30;display:flex;flex-direction:column;padding:12px;border-radius:12px;background:#122125;box-shadow:0 0 0 100vmax #000a}
+#sketchEditorBox.expanded .sketch-editor{flex:1}
+.sketch-details{padding:9px;border:1px solid #85e2c52e;border-radius:7px}
+.sketch-details summary{cursor:pointer;color:#bce8cd}
+.sketch-details label{display:block;margin:8px 0 4px}
+.sketch-details .sketch-check{display:inline-flex;align-items:center;gap:4px;margin:0}
+.sketch-details .sketch-actions{margin-top:6px}
+.sketch-details pre{max-height:200px;overflow:auto;margin:6px 0 0;padding:7px;border-radius:5px;background:#091518;color:#b6e7cf;font:11px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#sketchSerial{min-height:72px}
+#sketchDiagnostics{margin:0;padding-left:16px;color:#ffd7b0;overflow-wrap:anywhere}
+#sketchDiagnostics:empty,#sketchDraftStatus:empty{display:none}
+.sketch-draft{color:#ffd7a0}
+#sketchReplaceDraft{padding:18px;border:1px solid #85e2c54a;border-radius:9px;background:#122125;color:#e0f1e8}
+#sketchReplaceDraft::backdrop{background:#0008}
+#sketchReplaceDraft .sketch-actions{margin-top:14px}

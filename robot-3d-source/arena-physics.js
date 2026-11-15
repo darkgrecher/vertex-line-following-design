@@ -56,6 +56,18 @@ export class ArenaDrive{
 constructor(course){this.course=course;this.cruise=.35;this.dashed=false;this.surfaceStyle=null;this.reset();}
 reset(){const start=this.course.at(0);this.x=start.x-Math.cos(start.heading)*ARENA.sensorAhead;this.z=start.z-Math.sin(start.heading)*ARENA.sensorAhead;this.heading=start.heading;this.left=0;this.right=0;this.leftDistance=0;this.rightDistance=0;this.time=0;this.laps=0;this.progress=0;this.travelled=0;this.lastProgress=0;this.routeS=0;this.finished=false;this.filteredError=0;this.previousError=0;this.lastTurn=0;this.missing=0;this.lost=false;this.state='Ready';this.sensors=[];this.readSensors();}
 readSensors(){const c=Math.cos(this.heading),s=Math.sin(this.heading);this.sensors=Array.from({length:5},(_,i)=>{const lateral=(2-i)*ARENA.sensorPitch,x=this.x+c*ARENA.sensorAhead+s*lateral,z=this.z+s*ARENA.sensorAhead-c*lateral,idealValue=this.course.signal(x,z,this.surfaceStyle??this.dashed),sample={x,z,value:idealValue,idealValue};return this.signalMapper?{...sample,...this.signalMapper(sample,i)}:sample;});return this.sensors;}
+integrateWheels(dt,left,right){
+this.left=left;
+this.right=right;
+const forward=(left+right)/2,angular=(left-right)/ARENA.wheelTrack;
+const middle=this.heading+angular*dt/2;
+this.x+=Math.cos(middle)*forward*dt;
+this.z+=Math.sin(middle)*forward*dt;
+this.heading+=angular*dt;
+this.leftDistance+=left*dt;
+this.rightDistance+=right*dt;
+this.time+=dt;
+}
 step(dt){
 if(this.lost||this.finished)return;
 if(this.course.routeAssisted){this.stepRoute(dt);return;}
@@ -64,7 +76,7 @@ if(strength>.12){const error=this.sensors.reduce((a,s,i)=>a+(i-2)*s.value,0)/str
 else {this.missing+=dt;turn=this.lastTurn*Math.exp(-Math.max(0,this.missing-.15)*2);this.state=this.missing<.65?'Gap memory':'Searching';}
 if(this.missing>1.5||Math.abs(this.x)>ARENA.width/2-.05||Math.abs(this.z)>ARENA.height/2-.05){this.lost=true;this.left=0;this.right=0;this.state='Line lost';return;}
 turn=clamp(turn,-3.5,3.5);const speed=this.cruise/(1+.28*Math.abs(turn));this.left=clamp(speed+turn*ARENA.wheelTrack/2,-.55,.85);this.right=clamp(speed-turn*ARENA.wheelTrack/2,-.55,.85);
-const v=(this.left+this.right)/2,omega=(this.left-this.right)/ARENA.wheelTrack,mid=this.heading+omega*dt/2;this.x+=Math.cos(mid)*v*dt;this.z+=Math.sin(mid)*v*dt;this.heading+=omega*dt;this.leftDistance+=this.left*dt;this.rightDistance+=this.right*dt;this.time+=dt;
+this.integrateWheels(dt,this.left,this.right);
 const front=this.sensors[2],hit=this.course.nearest(front.x,front.z);if(hit&&hit.distance<.15){const fraction=hit.s/this.course.length,delta=fraction-this.lastProgress;if(delta<-.8&&this.travelled>this.course.length*.65){this.laps++;this.travelled=0;}const step=delta<-.8?1+delta:delta>.8?delta-1:delta;if(step>0&&step<.03)this.travelled+=step*this.course.length;this.progress=fraction;this.lastProgress=fraction;}
 this.readSensors();
 }
@@ -75,6 +87,6 @@ this.routeS=Math.max(this.routeS,best);this.progress=this.routeS/this.course.len
 if(this.course.length-this.routeS<.065){this.finished=true;this.progress=1;this.laps=1;this.left=0;this.right=0;this.state='Finished';return;}
 const target=this.course.at(this.routeS+.12);let error=Math.atan2(target.z-this.z,target.x-this.x)-this.heading;error=Math.atan2(Math.sin(error),Math.cos(error));
 const turn=clamp(error*4,-3.2,3.2),speed=this.cruise/(1+2*Math.abs(error));this.left=clamp(speed+turn*ARENA.wheelTrack/2,-.55,.85);this.right=clamp(speed-turn*ARENA.wheelTrack/2,-.55,.85);
-const v=(this.left+this.right)/2,omega=(this.left-this.right)/ARENA.wheelTrack,mid=this.heading+omega*dt/2;this.x+=Math.cos(mid)*v*dt;this.z+=Math.sin(mid)*v*dt;this.heading+=omega*dt;this.leftDistance+=this.left*dt;this.rightDistance+=this.right*dt;this.time+=dt;this.state=this.sensors.reduce((sum,s)=>sum+s.value,0)>.12&&Math.abs(error)<.3?'Following route':'Planned turn';this.readSensors();
+this.integrateWheels(dt,this.left,this.right);this.state=this.sensors.reduce((sum,s)=>sum+s.value,0)>.12&&Math.abs(error)<.3?'Following route':'Planned turn';this.readSensors();
 }
 }

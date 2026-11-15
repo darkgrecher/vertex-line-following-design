@@ -6,6 +6,7 @@ import dextronReference from './assets/dextron-reference.png';
 import {makeArenaLights,SpinCalibration,prepareCalibrationPose} from './arena-calibration.js';
 import {addArenaLighting} from './arena-lighting.js';
 import {insideArena,placeDrive} from './arena-placement.js';
+import {createSketchPanel} from './sketch/panel.js';
 
 export function createArena({carModel}){
 const courses={standard:createCourse(),dextron:createDextronCourse()};let course=courses.standard;
@@ -31,6 +32,13 @@ const intensity=Math.round(lights.reduce((sum,light)=>sum+light.intensity,0)/lig
 document.querySelector('#arenaLightSwatches').replaceChildren(...lightSettings.map((light,i)=>{const swatch=document.createElement('span'),color=document.createElement('i');color.style.background=light.color;swatch.append(color,`L${i+1} · ${Math.round(light.intensity*100)}%`);return swatch;}));
 }
 function changeLight(property,value){
+if(sketch.isCode()){
+  for(const light of selectedLights()) light[property]=value;
+  lightingRig?.apply();
+  sketch.setLighting(lightSettings);
+  syncLightControls();
+  return;
+}
 if(calibration.phase==='spinning'&&running)return;
 if(calibration.phase==='spinning')calibration.reset();
 for(const light of selectedLights())light[property]=value;
@@ -46,7 +54,8 @@ function updatePlacementUI(){
 const allowed=canPlace()&&!dragState;for(const id of ['#arenaCalibrateHere','#arenaHeading'])document.querySelector(id).disabled=!allowed;
 number('.arena-gesture',canPlace()?'Drag car to move · Scroll to zoom':view==='follow'?'Space to pause / resume · R to reset':'Drag to orbit · Scroll to zoom · Space to pause');
 number('#arenaHeadingValue',`${Math.round(((drive.heading*180/Math.PI)%360+360)%360)}°`);if(document.activeElement!==document.querySelector('#arenaHeading'))document.querySelector('#arenaHeading').value=Math.round(((drive.heading*180/Math.PI)%360+360)%360/5)*5;
-number('#arenaPlacementMessage',running?'Pause the simulation to move the car.':view==='follow'?'Switch to Overview or Top down to move the car.':dragState?'Drag the car onto the mat and release to place it. Press Esc to cancel.':manuallyPlaced?`Placed at X ${drive.x.toFixed(2)} m, Z ${drive.z.toFixed(2)} m. ${calibration.ready?'Calibration ready; Resume begins driving.':'Calibrate here before driving.'}`:'Grab the car and drag it to a new location on the mat. You can also adjust its heading.');
+document.querySelector('#arenaCalibrateHere').hidden=sketch.isCode();
+number('#arenaPlacementMessage',running?'Pause the simulation to move the car.':view==='follow'?'Switch to Overview or Top down to move the car.':dragState?'Drag the car onto the mat and release to place it. Press Esc to cancel.':manuallyPlaced?`Placed at X ${drive.x.toFixed(2)} m, Z ${drive.z.toFixed(2)} m. ${sketch.isCode()?'Use your sketch to recalibrate if needed.':calibration.ready?'Calibration ready; Resume begins driving.':'Calibrate here before driving.'}`:'Grab the car and drag it to a new location on the mat. You can also adjust its heading.');
 }
 function pointOnMat(event){const bounds=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-bounds.left)/bounds.width*2-1,-(event.clientY-bounds.top)/bounds.height*2+1);raycaster.setFromCamera(pointer,camera);return raycaster.ray.intersectPlane(matPlane,matPoint);}
 function hitsCar(event){
@@ -57,6 +66,17 @@ projectedCar.set(drive.x,.08,drive.z).project(camera);const bounds=renderer.domE
 return projectedCar.z>=-1&&projectedCar.z<=1&&Math.hypot(event.clientX-bounds.left-(projectedCar.x+1)*bounds.width/2,event.clientY-bounds.top-(1-projectedCar.y)*bounds.height/2)<=14;
 }
 function commitPlacement(x,z,heading=drive.heading,showControls=true){
+if(sketch.isCode()){
+  if(!canPlace()||!insideArena(x,z)||!Number.isFinite(heading)) return;
+  Object.assign(drive,{x,z,heading,progress:null,left:0,right:0,leftDistance:0,rightDistance:0});
+  manuallyPlaced=true;
+  clearTrail();
+  sketch.place({x,z,heading});
+  cancelDrag();
+  if(showControls) activatePanel('drive');
+  updateCar();updateUI();
+  return;
+}
 if(!canPlace()||!placeDrive(drive,calibration,x,z,heading))return;
 manuallyPlaced=true;accumulator=0;trailCount=0;trailGeometry.setDrawRange(0,0);cancelDrag();if(showControls)activatePanel('drive');updateCar();updateUI();
 }
@@ -132,12 +152,37 @@ holder.position.set(drive.x,.007,drive.z);holder.rotation.y=-drive.heading-Math.
 if(dragState)holder.position.set(dragState.x,.007,dragState.z);
 led(carModel.greenLED,powered);carModel.redLEDs.forEach((item,i)=>led(item,powered&&sensorOn(drive.sensors[i])));sensorSpots.forEach((spot,i)=>{spot.visible=powered;spot.material.color.set(sensorOn(drive.sensors[i])?'#ff3d30':'#56bca4');});
 const bits=drive.sensors.map(s=>powered&&sensorOn(s)?'1':'0').join(''),status=!powered?'OFF':calibration.phase==='spinning'?`CAL ${Math.round(calibration.angle*180/Math.PI)}°`:drive.finished?'FINISHED':running?drive.state:'PAUSED',key=`${bits}/${status}`;
-if(key!==lastOLED){lastOLED=key;screenContext.fillStyle='#020609';screenContext.fillRect(0,0,512,256);if(powered){screenContext.fillStyle='#f6dd46';screenContext.font='bold 36px monospace';screenContext.fillText(status.toUpperCase(),24,52);screenContext.fillStyle='#41bdf6';screenContext.font='23px monospace';screenContext.fillText(calibration.phase==='spinning'?'AUTO-CALIBRATION':'ARENA / LINE TRACKING',24,105);drive.sensors.forEach((sensor,i)=>{screenContext.fillStyle=sensorOn(sensor)?'#ff3b30':'#143244';screenContext.fillRect(28+i*89,148,60,44);screenContext.fillStyle='#41bdf6';screenContext.font='18px monospace';screenContext.fillText(`S${i}`,45+i*89,218);});}screenTexture.needsUpdate=true;}
+if(key!==lastOLED){lastOLED=key;screenContext.fillStyle='#020609';screenContext.fillRect(0,0,512,256);if(powered){screenContext.fillStyle='#f6dd46';screenContext.font='bold 36px monospace';screenContext.fillText(status.toUpperCase(),24,52);screenContext.fillStyle='#41bdf6';screenContext.font='23px monospace';screenContext.fillText(sketch.isCode()?'SIMULATOR STATUS':calibration.phase==='spinning'?'AUTO-CALIBRATION':'ARENA / LINE TRACKING',24,105);drive.sensors.forEach((sensor,i)=>{screenContext.fillStyle=sensorOn(sensor)?'#ff3b30':'#143244';screenContext.fillRect(28+i*89,148,60,44);screenContext.fillStyle='#41bdf6';screenContext.font='18px monospace';screenContext.fillText(`S${i}`,45+i*89,218);});}screenTexture.needsUpdate=true;}
 }
 function updateUI(){
 const front=drive.sensors[2],surface=surfaceAt(front.x,front.z,styleSelect.value);number('#arenaSection',styleSelect.value==='combined'?`Section ${surface.id} · ${surface.label}`:styleSelect.value==='dextron'?`Dextron · ${surface.label}`:surface.label);for(const item of document.querySelectorAll('[data-arena-zone]'))item.classList.toggle('current',Number(item.dataset.arenaZone)===surface.id);
-number('#arenaLaps',drive.laps);const minutes=Math.floor(drive.time/60),seconds=(drive.time%60).toFixed(1).padStart(4,'0');number('#arenaTime',`${minutes}:${seconds}`);number('#arenaProgress',`${Math.floor(drive.progress*100)}%`);document.querySelector('#arenaProgressFill').style.width=`${drive.progress*100}%`;number('#arenaLeft',`${(running?drive.left:0).toFixed(2)} m/s`);number('#arenaRight',`${(running?drive.right:0).toFixed(2)} m/s`);number('#arenaPower',powered?'Power on':'Power off');
-for(let i=0;i<5;i++){const on=powered&&sensorOn(drive.sensors[i]),element=document.querySelector(`#arenaS${i}`);element.classList.toggle('active',on);element.setAttribute('aria-label',`S${i} ${on?'line detected':'off line'}`);}
+const codeMode=sketch.isCode();
+number('#arenaLaps',codeMode?'—':drive.laps);
+number('#arenaCountLabel',codeMode?'LAPS · NOT SCORED':course.routeAssisted?'COMPLETED RUNS':'COMPLETED LAPS');const minutes=Math.floor(drive.time/60),seconds=(drive.time%60).toFixed(1).padStart(4,'0');number('#arenaTime',`${minutes}:${seconds}`);number('#arenaProgress',drive.progress===null?'Off route':`${Math.floor(drive.progress*100)}%`);document.querySelector('#arenaProgressFill').style.width=`${drive.progress*100}%`;number('#arenaLeft',`${(running?drive.left:0).toFixed(2)} m/s`);number('#arenaRight',`${(running?drive.right:0).toFixed(2)} m/s`);number('#arenaPower',powered?'Power on':'Power off');
+for(let i=0;i<5;i++){const on=powered&&sensorOn(drive.sensors[i]),element=document.querySelector(`#arenaS${i}`);element.classList.toggle('active',on);element.setAttribute('aria-label',`S${i} ${codeMode?(on?'dark comparator active':'dark comparator inactive'):on?'line detected':'off line'}`);}
+document.querySelector('#builtinCalibrationPanel').hidden=codeMode;
+document.querySelector('#sketchCalibrationNotice').hidden=!codeMode;
+document.querySelector('#arenaSpeed').disabled=codeMode;
+document.querySelector('#sketchUseMode').hidden=codeMode;
+if(codeMode){
+  const {state,busy}=sketchStatus;
+  const badge=document.querySelector('#arenaStatus');
+  const labels={editing:'Arduino sketch',ready:'Sketch validated',starting:'Starting sketch',pausing:'Pausing sketch',paused:'Sketch paused',stopped:'Sketch stopped',boundary:'Arena boundary reached',error:'Sketch error','running-setup':'Running setup()','running-loop':'Running loop()'};
+  lastStatus='';
+  badge.textContent=labels[state];
+  badge.dataset.state=state==='error'||state==='boundary'?'lost':busy?'running':'idle';
+  runButton.textContent=state==='paused'?'Resume sketch ▶':running?'Pause sketch Ⅱ':'Run sketch ▶';
+  runButton.disabled=['starting','pausing'].includes(state);
+  document.querySelector('#arenaCalHUD').hidden=true;
+  for(const input of lightInputs) input.disabled=false;
+  number('#arenaLightNotice','Lighting changes affect the readings during the run.');
+  number('#arenaLive',state==='boundary'?'The car reached the arena boundary. Move it inside the arena and restart the sketch.':'The Arduino sketch controls the motors. Use the Code tab for diagnostics and sensor readings.');
+  number('#arenaExplanationTitle','Arduino sketch controls the car.');
+  number('#arenaExplanationText','Course progress estimates the nearest main route position. The sketch handles steering, line polarity and any calibration.');
+  updatePlacementUI();
+  return;
+}
+runButton.disabled=false;
 const spinning=calibration.phase==='spinning',angle=Math.round(calibration.angle*180/Math.PI),failed=calibration.phase==='failed',stale=calibration.phase==='stale';
 const status=spinning?(running?`Calibrating ${angle}°`:'Calibration paused'):failed?'Calibration failed':stale||manuallyPlaced&&!calibration.ready?'Calibration needed':drive.finished?'Finished':drive.lost?'Line lost':running?drive.state:powered?'Paused':'Ready',badge=document.querySelector('#arenaStatus');if(status!==lastStatus){lastStatus=status;badge.textContent=status;badge.dataset.state=failed||drive.lost?'lost':running?(spinning?'gap':'running'):'idle';}
 runButton.textContent=running?(spinning?'Pause calibration Ⅱ':'Pause Ⅱ'):drive.finished?'Run again ▶':drive.lost?'Restart run ▶':spinning?'Resume calibration ▶':failed?'Retry calibration ▶':!calibration.ready?(powered?'Calibrate & resume ▶':'Calibrate & start ▶'):'Resume ▶';
@@ -150,22 +195,69 @@ for(const input of lightInputs)input.disabled=spinning&&running;document.querySe
 number('#arenaLightNotice',spinning&&running?'Pause calibration to change the lighting.':stale?'Lighting changed. A fresh calibration must pass before driving.':'Lighting changes require a new calibration spin.');
 updatePlacementUI();
 }
-function reset(){running=false;powered=false;manuallyPlaced=false;cancelDrag();calibration.reset();course=styleSelect.value==='dextron'?courses.dextron:courses.standard;drive.course=course;drive.surfaceStyle=styleSelect.value;drive.reset();prepareCalibrationPose(drive);accumulator=0;trailCount=0;if(booted){trailGeometry.setDrawRange(0,0);updateCar();updateUI();if(view==='follow')followCamera(1,true);}}
+function reset(){if(sketch.isCode())sketch.stop('editing');running=false;powered=false;manuallyPlaced=false;cancelDrag();calibration.reset();course=styleSelect.value==='dextron'?courses.dextron:courses.standard;drive.course=course;drive.surfaceStyle=styleSelect.value;drive.reset();prepareCalibrationPose(drive);accumulator=0;trailCount=0;if(booted){clearTrail();updateCar();updateUI();if(view==='follow')followCamera(1,true);}}
 function beginCalibration(startRun=true){cancelDrag();runAfterCalibration=startRun;powered=true;running=true;accumulator=0;calibration.begin(drive,lightingRevision);activatePanel('calibration');}
-function toggleRun(){cancelDrag();if(running)running=false;else{if(drive.lost||drive.finished)reset();powered=true;if(calibration.phase==='spinning'||calibration.ready)running=true;else beginCalibration();}updateCar();updateUI();}
+function toggleRun(){cancelDrag();if(sketch.isCode()){activatePanel('code');sketch.toggle();return;}if(running)running=false;else{if(drive.lost||drive.finished)reset();powered=true;if(calibration.phase==='spinning'||calibration.ready)running=true;else beginCalibration();}updateCar();updateUI();}
 function open(){active=true;document.querySelector('#builderPage').hidden=true;page.hidden=false;document.querySelector('#openArena').classList.add('active');document.querySelector('#showBuild').classList.remove('active');headerTitle.textContent='Your car, on the competition course.';headerNote.innerHTML='Five sensors · two motors · one complex circuit<br>Offline movement simulation';boot();resize();renderer.domElement.focus();}
-function close(){if(!active)return;cancelDrag();active=false;running=false;updateCar();updateUI();page.hidden=true;document.querySelector('#builderPage').hidden=false;document.querySelector('#openArena').classList.remove('active');document.querySelector('#showBuild').classList.add('active');headerTitle.textContent=originalTitle;headerNote.innerHTML=originalNote;}
+function close(){if(!active)return;cancelDrag();if(sketch.isCode())sketch.pause();active=false;running=false;updateCar();updateUI();page.hidden=true;document.querySelector('#builderPage').hidden=false;document.querySelector('#openArena').classList.remove('active');document.querySelector('#showBuild').classList.add('active');headerTitle.textContent=originalTitle;headerNote.innerHTML=originalNote;}
 function update(dt){
 if(!booted||!active)return;
-if(running&&calibration.phase==='spinning'){if(calibration.advance(drive,Math.min(dt,.05))){accumulator=0;if(!calibration.ready)running=false;else{drive.filteredError=0;drive.previousError=0;drive.lastTurn=0;drive.missing=0;running=runAfterCalibration;}}}
+if(sketch.isCode()) sketch.frame(dt,Number(document.querySelector('#arenaTimeScale').value));
+else if(running&&calibration.phase==='spinning'){if(calibration.advance(drive,Math.min(dt,.05))){accumulator=0;if(!calibration.ready)running=false;else{drive.filteredError=0;drive.previousError=0;drive.lastTurn=0;drive.missing=0;running=runAfterCalibration;}}}
 else if(running&&calibration.ready){accumulator+=Math.min(dt,.08)*Number(document.querySelector('#arenaTimeScale').value);let steps=0;while(accumulator>=.005&&steps++<100){drive.step(.005);accumulator-=.005;if(drive.lost||drive.finished){running=false;break;}}
-if(trailCount===0||Math.hypot(drive.x-trailData[(trailCount-1)*3],drive.z-trailData[(trailCount-1)*3+2])>.025){if(trailCount>=4000){trailData.copyWithin(0,3);trailCount=3999;}trailData.set([drive.x,.006,drive.z],trailCount*3);trailCount++;trailGeometry.attributes.position.needsUpdate=true;trailGeometry.setDrawRange(0,trailCount);}}
+addTrailPoint();}
 updateCar();if(view==='follow')followCamera(dt);else orbit.update();uiClock+=dt;if(uiClock>.1){uiClock=0;updateUI();}renderer.render(scene,camera);
 }
+function clearTrail(){
+  trailCount=0;
+  trailGeometry?.setDrawRange(0,0);
+}
+function addTrailPoint(){
+  if(trailCount===0||Math.hypot(drive.x-trailData[(trailCount-1)*3],drive.z-trailData[(trailCount-1)*3+2])>.025){if(trailCount>=4000){trailData.copyWithin(0,3);trailCount=3999;}trailData.set([drive.x,.006,drive.z],trailCount*3);trailCount++;trailGeometry.attributes.position.needsUpdate=true;trailGeometry.setDrawRange(0,trailCount);}
+}
+
+let sketchStatus={state:'editing',busy:false};
+let appliedSnapshot=null;
+const sketch=createSketchPanel(page,{
+  scenery:()=>({style:styleSelect.value,lights:lightSettings,pose:{x:drive.x,z:drive.z,heading:drive.heading}}),
+  mode:codeMode=>{
+    appliedSnapshot=null;
+    lastOLED='';
+    reset();
+    if(booted) paintMat();
+    updateUI();
+    if(codeMode) activatePanel('code');
+  },
+  exampleArena:style=>{
+    styleSelect.value=style;
+    styleSelect.dispatchEvent(new Event('change'));
+  },
+  newRun:()=>{
+    clearTrail();
+    appliedSnapshot=null;
+  },
+  state:status=>{
+    sketchStatus=status;
+    if(!sketch.isCode()||!booted) return;
+    running=status.busy;
+    powered=['starting','running-setup','running-loop','pausing','paused'].includes(status.state);
+    const fresh=status.latest&&status.latest!==appliedSnapshot;
+    if(fresh){
+      appliedSnapshot=status.latest;
+      const {x,z,heading,left,right,leftDistance,rightDistance,time,progress,sensors}=appliedSnapshot;
+      Object.assign(drive,{x,z,heading,left,right,leftDistance,rightDistance,time,progress,sensors,laps:0,finished:false,lost:false});
+      if(running&&time>0) addTrailPoint();
+    }
+    if(!status.busy) { drive.left=0; drive.right=0; }
+    drive.state=status.state==='running-setup'?'Setup':'Sketch';
+    updateCar();updateUI();
+  }
+});
+
 document.querySelector('#openArena').addEventListener('click',open);document.querySelector('#showBuild').addEventListener('click',close);
 runButton.addEventListener('click',toggleRun);document.querySelector('#arenaReset').addEventListener('click',reset);
 document.querySelector('#arenaHeading').addEventListener('input',event=>commitPlacement(drive.x,drive.z,Number(event.target.value)*Math.PI/180,false));
-document.querySelector('#arenaCalibrateHere').addEventListener('click',()=>{if(canPlace()){beginCalibration(false);updateCar();updateUI();}});
+document.querySelector('#arenaCalibrateHere').addEventListener('click',()=>{if(!sketch.isCode()&&canPlace()){beginCalibration(false);updateCar();updateUI();}});
 page.addEventListener('keydown',event=>{if(event.key==='Escape'&&dragState){event.preventDefault();cancelDrag();}});
 styleSelect.addEventListener('change',()=>{reset();if(booted)paintMat();});
 document.querySelector('#arenaSpeed').addEventListener('input',e=>{drive.cruise=Number(e.target.value);number('#arenaSpeedValue',`${drive.cruise.toFixed(2)} m/s`);});
@@ -177,7 +269,7 @@ document.querySelector('#arenaLightColor').addEventListener('input',e=>changeLig
 document.querySelector('#arenaLightIntensity').addEventListener('input',e=>changeLight('intensity',Number(e.target.value)/100));
 document.querySelector('#arenaAmbientIR').addEventListener('input',e=>changeLight('ir',Number(e.target.value)/100));
 document.querySelector('#arenaShowFixtures').addEventListener('change',e=>{if(lightingRig)lightingRig.fixtures.visible=e.target.checked;});
-document.querySelector('#arenaRecalibrate').addEventListener('click',()=>{reset();beginCalibration();updateCar();updateUI();});
+document.querySelector('#arenaRecalibrate').addEventListener('click',()=>{if(!sketch.isCode()){reset();beginCalibration();updateCar();updateUI();}});
 syncLightControls();
 document.querySelectorAll('[data-arena-view]').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.arenaView)));
 document.querySelector('#dextronReferenceImage').src=dextronReference;

@@ -7,7 +7,7 @@
     <nav class="arena-camera" aria-label="Arena camera"><button data-arena-view="overview" class="active">Overview</button><button data-arena-view="top">Top down</button><button data-arena-view="follow">Follow car</button></nav>
     <div class="arena-gesture">Drag to orbit · Scroll to zoom · Space to pause</div>
   </div>
-  <aside class="arena-sidebar" aria-label="Arena simulation controls"><div class="arena-side-tabs" role="tablist" aria-label="Arena settings"><button data-arena-panel-tab="drive" role="tab" aria-selected="true" class="active">Drive</button><button data-arena-panel-tab="lighting" role="tab" aria-selected="false">Lighting</button><button data-arena-panel-tab="calibration" role="tab" aria-selected="false">Calibration</button></div><div class="arena-panel-scroll"><div class="arena-panel" data-arena-panel="drive">
+  <aside class="arena-sidebar" aria-label="Arena simulation controls"><div class="arena-side-tabs" role="tablist" aria-label="Arena settings"><button data-arena-panel-tab="drive" role="tab" aria-selected="true" class="active">Drive</button><button data-arena-panel-tab="lighting" role="tab" aria-selected="false">Lighting</button><button data-arena-panel-tab="calibration" role="tab" aria-selected="false">Calibration</button><button data-arena-panel-tab="code" role="tab" aria-selected="false">Code</button></div><div class="arena-controller"><label for="arenaController">Controller</label><select id="arenaController"><option value="builtin">Built-in controller</option><option value="sketch">Arduino sketch</option></select></div><div class="arena-panel-scroll"><div class="arena-panel" data-arena-panel="drive">
     <div class="arena-control-section"><div class="section-title">ARENA SETUP <small id="arenaDimensions">Illustrative scale</small></div>
       <label class="arena-field" for="arenaStyle">Arena course</label>
       <select id="arenaStyle"><option value="dextron" selected>Dextron arena / photo-based</option><option value="combined">Combined arena / all four sections</option><option value="black-solid">Black solid line / white background</option><option value="black-dashed">Black dashed line / white background</option><option value="white-solid">White solid line / black background</option><option value="white-dashed">White dashed line / black background</option></select>
@@ -28,7 +28,101 @@
       <label class="arena-trail-label"><input id="arenaTrail" type="checkbox"> Show car trail</label>
     </div>
     <div class="arena-explanation"><strong id="arenaExplanationTitle">A planned route through the junctions.</strong><p id="arenaExplanationText">The car samples the line under its IR array and varies the two motor speeds. Across short dashed gaps, it briefly remembers its last steering direction. The combined arena connects all four surfaces in one lap, with zone-aware black/white contrast changes and no restart between sections.</p><small>Competition-inspired course. Illustrative control and motion model; geometry and hardware performance are approximate.</small></div>
-</div><div class="arena-panel" data-arena-panel="lighting" hidden><section class="arena-control-section"><div class="section-title">OVERHEAD LIGHTING <small>4 light banks</small></div><label class="arena-field" for="arenaLightTarget">Adjust</label><select id="arenaLightTarget"><option value="all">All overhead lights</option><option value="0">Light 1 · back left</option><option value="1">Light 2 · back right</option><option value="2">Light 3 · front left</option><option value="3">Light 4 · front right</option></select><label class="arena-field arena-light-label" for="arenaLightPreset">Visible light color</label><div class="arena-light-color"><select id="arenaLightPreset"><option value="#ffffff">White</option><option value="#ffca82">Warm amber</option><option value="#ff3548">Red</option><option value="#42ed87">Green</option><option value="#469aff">Blue</option><option value="#c46cff">Purple</option><option value="custom">Custom / mixed</option></select><input id="arenaLightColor" type="color" value="#ffffff" aria-label="Overhead light color"></div><label class="arena-field arena-speed-label" for="arenaLightIntensity">Intensity <output id="arenaLightIntensityValue">100%</output></label><input id="arenaLightIntensity" type="range" min="0" max="300" step="5" value="100" aria-label="Overhead light intensity"><div class="arena-speed-ends"><span>Off</span><span>300%</span></div><label class="arena-field arena-speed-label" for="arenaAmbientIR">Ambient IR interference <output id="arenaAmbientIRValue">35%</output></label><input id="arenaAmbientIR" type="range" min="0" max="100" step="5" value="35" aria-label="Ambient IR interference"><div class="arena-light-swatches" id="arenaLightSwatches" aria-label="Overhead light bank colors"></div><label class="arena-trail-label arena-fixture-toggle"><input id="arenaShowFixtures" type="checkbox"> Show overhead fixtures</label><p class="arena-model-note">Colored lights reflect on the glossy mat. RGB color is visual; ambient IR separately models sensor interference. Actual IR response depends on the lamp spectrum and sensor.</p><p class="arena-model-note" id="arenaLightNotice">Lighting changes require a new calibration spin.</p></section></div><div class="arena-panel" data-arena-panel="calibration" hidden><section class="arena-control-section"><div class="section-title">360° AUTO-CALIBRATION</div><div class="arena-cal-state" id="arenaCalibrationState">Calibration needed</div><div class="arena-progress-title"><span>Full-circle sensor sweep</span><output id="arenaCalibrationAngle">0° / 360°</output></div><div class="arena-progress"><div id="arenaCalibrationFill"></div></div><p id="arenaCalibrationMessage" class="arena-live">Each sensor must see both the line and the background.</p><table class="arena-cal-table"><thead><tr><th>IR</th><th>Raw</th><th>Min</th><th>Max</th><th>Threshold</th></tr></thead><tbody id="arenaCalibrationRows"><tr id="arenaCalRow0"><th>S0</th><td data-cal="raw">—</td><td data-cal="min">—</td><td data-cal="max">—</td><td data-cal="threshold">—</td></tr><tr id="arenaCalRow1"><th>S1</th><td data-cal="raw">—</td><td data-cal="min">—</td><td data-cal="max">—</td><td data-cal="threshold">—</td></tr><tr id="arenaCalRow2"><th>S2</th><td data-cal="raw">—</td><td data-cal="min">—</td><td data-cal="max">—</td><td data-cal="threshold">—</td></tr><tr id="arenaCalRow3"><th>S3</th><td data-cal="raw">—</td><td data-cal="min">—</td><td data-cal="max">—</td><td data-cal="threshold">—</td></tr><tr id="arenaCalRow4"><th>S4</th><td data-cal="raw">—</td><td data-cal="min">—</td><td data-cal="max">—</td><td data-cal="threshold">—</td></tr></tbody></table><button id="arenaRecalibrate" class="arena-recalibrate">Recalibrate at start ↻</button><p class="arena-model-note">Before driving, the car spins in place, records a separate dark/light range for all five sensors, and sets each threshold halfway between its minimum and maximum.</p><p class="arena-model-note">This is simulated analog calibration. Using it on the real car requires access to the array’s raw readings; a digital-only output cannot reveal the full range.</p><a class="arena-cal-source" href="https://www.pololu.com/docs/0J19/3" target="_blank" rel="noopener">Reflectance calibration reference ↗</a></section></div></div><div class="arena-run-footer"><div class="arena-run-controls"><button id="arenaStart" class="arena-primary">Start run ▶</button><button id="arenaReset">Reset ↺</button></div></div>  </aside>
+</div><div class="arena-panel" data-arena-panel="lighting" hidden><section class="arena-control-section"><div class="section-title">OVERHEAD LIGHTING <small>4 light banks</small></div><label class="arena-field" for="arenaLightTarget">Adjust</label><select id="arenaLightTarget"><option value="all">All overhead lights</option><option value="0">Light 1 · back left</option><option value="1">Light 2 · back right</option><option value="2">Light 3 · front left</option><option value="3">Light 4 · front right</option></select><label class="arena-field arena-light-label" for="arenaLightPreset">Visible light color</label><div class="arena-light-color"><select id="arenaLightPreset"><option value="#ffffff">White</option><option value="#ffca82">Warm amber</option><option value="#ff3548">Red</option><option value="#42ed87">Green</option><option value="#469aff">Blue</option><option value="#c46cff">Purple</option><option value="custom">Custom / mixed</option></select><input id="arenaLightColor" type="color" value="#ffffff" aria-label="Overhead light color"></div><label class="arena-field arena-speed-label" for="arenaLightIntensity">Intensity <output id="arenaLightIntensityValue">100%</output></label><input id="arenaLightIntensity" type="range" min="0" max="300" step="5" value="100" aria-label="Overhead light intensity"><div class="arena-speed-ends"><span>Off</span><span>300%</span></div><label class="arena-field arena-speed-label" for="arenaAmbientIR">Ambient IR interference <output id="arenaAmbientIRValue">35%</output></label><input id="arenaAmbientIR" type="range" min="0" max="100" step="5" value="35" aria-label="Ambient IR interference"><div class="arena-light-swatches" id="arenaLightSwatches" aria-label="Overhead light bank colors"></div><label class="arena-trail-label arena-fixture-toggle"><input id="arenaShowFixtures" type="checkbox"> Show overhead fixtures</label><p class="arena-model-note">Colored lights reflect on the glossy mat. RGB color is visual; ambient IR separately models sensor interference. Actual IR response depends on the lamp spectrum and sensor.</p><p class="arena-model-note" id="arenaLightNotice">Lighting changes require a new calibration spin.</p></section></div><div class="arena-panel" data-arena-panel="calibration" hidden><p id="sketchCalibrationNotice" class="arena-control-section" hidden>Calibration is controlled by your sketch. Use the Code tab to watch variables or press CAL1 and CAL2.</p><section id="builtinCalibrationPanel" class="arena-control-section"><div class="section-title">360° AUTO-CALIBRATION</div><div class="arena-cal-state" id="arenaCalibrationState">Calibration needed</div><div class="arena-progress-title"><span>Full-circle sensor sweep</span><output id="arenaCalibrationAngle">0° / 360°</output></div><div class="arena-progress"><div id="arenaCalibrationFill"></div></div><p id="arenaCalibrationMessage" class="arena-live">Each sensor must see both the line and the background.</p><table class="arena-cal-table"><thead><tr><th>IR</th><th>Raw</th><th>Min</th><th>Max</th><th>Threshold</th></tr></thead><tbody id="arenaCalibrationRows"><tr id="arenaCalRow0"><th>S0</th><td data-cal="raw">—</td><td data-cal="min">—</td><td data-cal="max">—</td><td data-cal="threshold">—</td></tr><tr id="arenaCalRow1"><th>S1</th><td data-cal="raw">—</td><td data-cal="min">—</td><td data-cal="max">—</td><td data-cal="threshold">—</td></tr><tr id="arenaCalRow2"><th>S2</th><td data-cal="raw">—</td><td data-cal="min">—</td><td data-cal="max">—</td><td data-cal="threshold">—</td></tr><tr id="arenaCalRow3"><th>S3</th><td data-cal="raw">—</td><td data-cal="min">—</td><td data-cal="max">—</td><td data-cal="threshold">—</td></tr><tr id="arenaCalRow4"><th>S4</th><td data-cal="raw">—</td><td data-cal="min">—</td><td data-cal="max">—</td><td data-cal="threshold">—</td></tr></tbody></table><button id="arenaRecalibrate" class="arena-recalibrate">Recalibrate at start ↻</button><p class="arena-model-note">Before driving, the car spins in place, records a separate dark/light range for all five sensors, and sets each threshold halfway between its minimum and maximum.</p><p class="arena-model-note">This is simulated analog calibration. Using it on the real car requires access to the array’s raw readings; a digital-only output cannot reveal the full range.</p><a class="arena-cal-source" href="https://www.pololu.com/docs/0J19/3" target="_blank" rel="noopener">Reflectance calibration reference ↗</a></section></div>
+<div class="arena-panel" data-arena-panel="code" hidden>
+  <section class="arena-control-section sketch-panel">
+    <p class="arena-model-note">Run an Arduino sketch against the virtual car. Supports a defined subset of Arduino C++.</p>
+    <dialog id="sketchReplaceDraft" aria-labelledby="sketchReplaceTitle">
+      <form method="dialog">
+        <p id="sketchReplaceTitle">Replace the current draft?</p>
+        <div class="sketch-actions"><button value="cancel" autofocus>Cancel</button><button value="replace">Replace draft</button></div>
+      </form>
+    </dialog>
+    <button id="sketchUseMode" type="button">Switch to Arduino sketch</button>
+    <label for="sketchExample">Example sketch</label>
+    <select id="sketchExample">
+      <option value="motor">Motor test</option>
+      <option value="digital">Digital follower · no calibration</option>
+      <option value="fixed">Analog follower · fixed threshold</option>
+      <option value="spin">Analog follower · setup calibration</option>
+      <option value="buttons">Analog follower · button calibration</option>
+    </select>
+    <div class="sketch-actions"><button id="sketchLoadExample">Load example</button><button id="sketchUseExampleArena">Use example arena</button></div>
+    <p class="arena-model-note" id="sketchExampleHint">Examples target Arduino-ESP32 3.x.</p>
+    <div id="sketchEditorBox">
+      <div class="sketch-actions">
+        <button id="sketchOpen">Open .ino</button><button id="sketchSave">Save .ino</button>
+        <button id="sketchExpand" aria-expanded="false">Expand editor</button>
+        <input id="sketchFile" type="file" accept=".ino" hidden>
+      </div>
+      <div class="sketch-editor">
+        <pre id="sketchLines" aria-hidden="true">1</pre>
+        <textarea id="sketchSource" aria-label="Arduino sketch source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="131072"></textarea>
+      </div>
+    </div>
+    <p id="sketchDraftStatus" role="status" class="sketch-draft"></p>
+    <div class="sketch-actions">
+      <button id="sketchValidate">Validate sketch</button><button id="sketchRun">Run sketch</button>
+      <button id="sketchPause">Pause</button><button id="sketchStop">Stop</button>
+      <button id="sketchRestart">Restart sketch</button>
+    </div>
+    <p id="sketchStatus" role="status"></p>
+    <ul id="sketchDiagnostics" aria-label="Sketch diagnostics" aria-live="polite"></ul>
+    <details id="sketchBluetooth" class="sketch-details" open hidden>
+      <summary>Bluetooth Serial</summary>
+      <p id="sketchBtStatus" role="status"></p>
+      <button id="sketchBtConnect" type="button">Connect virtual client</button>
+      <form id="sketchBtForm">
+        <label for="sketchBtInput">Bluetooth command</label>
+        <input id="sketchBtInput" type="text" maxlength="511" autocomplete="off" spellcheck="false">
+        <div class="sketch-actions">
+          <button id="sketchBtSend" type="submit">Send</button>
+          <label class="sketch-check"><input id="sketchBtNewline" type="checkbox"> Append newline</label>
+          <button id="sketchBtClear" type="button">Clear replies</button>
+        </div>
+      </form>
+      <p id="sketchBtFeedback" role="status"></p>
+      <pre id="sketchBtOutput" aria-label="Bluetooth replies" tabindex="0"></pre>
+    </details>
+    <details class="sketch-details">
+      <summary>Virtual hardware</summary>
+      <label for="sketchProfile">Arduino-ESP32 API</label>
+      <select id="sketchProfile"><option value="3.x">3.x · PWM by pin</option><option value="2.x">2.x · PWM by channel</option></select>
+      <label for="sketchSensor">IR sensor interface</label>
+      <select id="sketchSensor"><option value="digital">Digital comparator</option><option value="analog">Simulated analog</option></select>
+      <p class="arena-model-note" id="sketchSensorHelp"></p>
+      <label for="sketchComparator">Comparator threshold (0–4095)</label>
+      <input id="sketchComparator" type="number" min="0" max="4095" step="1" value="2400" required>
+      <label for="sketchPolarity">Comparator level over dark areas</label>
+      <select id="sketchPolarity"><option value="low">LOW</option><option value="high">HIGH</option></select>
+      <label for="sketchMaxSpeed">Full-duty wheel speed (m/s)</label>
+      <input id="sketchMaxSpeed" type="number" min="0.05" max="1.5" step="0.01" value="0.60" required>
+      <label for="sketchLeftPolarity">Left motor polarity</label>
+      <select id="sketchLeftPolarity"><option value="1">IN1 HIGH = forward</option><option value="-1">IN2 HIGH = forward</option></select>
+      <label for="sketchRightPolarity">Right motor polarity</label>
+      <select id="sketchRightPolarity"><option value="1">IN1 HIGH = forward</option><option value="-1">IN2 HIGH = forward</option></select>
+    </details>
+    <div class="sketch-actions"><button id="sketchCal1">Hold CAL1 · GPIO32</button><button id="sketchCal2">Hold CAL2 · GPIO33</button></div>
+    <details class="sketch-details" open>
+      <summary>Serial Monitor</summary>
+      <div class="sketch-actions"><button id="sketchClear">Clear</button><label class="sketch-check"><input id="sketchAutoscroll" type="checkbox" checked> Auto-scroll</label></div>
+      <pre id="sketchSerial" aria-label="Serial output" tabindex="0"></pre>
+    </details>
+    <details class="sketch-details">
+      <summary>Sensor and GPIO activity</summary>
+      <pre id="sketchSensorValues" aria-label="Sensor readings">Run a sketch to see readings.</pre>
+      <pre id="sketchMotorValues" aria-label="Motor activity"></pre>
+      <pre id="sketchPinValues" aria-label="GPIO activity"></pre>
+    </details>
+    <details class="sketch-details">
+      <summary>Watch variables</summary>
+      <label for="sketchWatch">Global names, separated by commas</label>
+      <input id="sketchWatch" type="text" placeholder="calibrated, threshold[0]" maxlength="1600" spellcheck="false">
+      <pre id="sketchWatchValues" aria-label="Watched variables"></pre>
+    </details>
+    <button id="sketchReplay">Export run data</button>
+  </section>
+</div></div><div class="arena-run-footer"><div class="arena-run-controls"><button id="arenaStart" class="arena-primary">Start run ▶</button><button id="arenaReset">Reset ↺</button></div></div>  </aside>
 </section>
 
 <dialog id="dextronReferenceDialog" class="dextron-reference-dialog" aria-labelledby="dextronReferenceTitle"><div><strong id="dextronReferenceTitle">Dextron arena · your reference photo</strong><button id="closeDextronReference" aria-label="Close Dextron reference">×</button></div><img id="dextronReferenceImage" alt="User-supplied Dextron arena reference showing contrasting areas, a circle, right-angle turns, dashed line and a curved white loop"><p>Native 3D layout reconstructed from this angled photo; dimensions are illustrative.</p></dialog>
