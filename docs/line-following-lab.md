@@ -16,6 +16,8 @@ In about 20 minutes, measure the contrast seen by five infrared sensors, then te
 
 At the default starting pose and lighting, the center sensor sees the dark line and reads lower than the two outer sensors. Raising ambient IR pushes the readings higher and can shrink the difference when the light channels saturate. Which threshold could distinguish the line from the background in your first row? Would you use the same threshold in your second row?
 
+In one run, `S2` read `1314` at the default 35% ambient IR and `2758` at 100%. The outer sensor `S0` rose from `3642` to `4095`, the upper limit of the 12-bit scale. A threshold of `2400` identifies `S2` as dark in the first reading but misses it in the second. Compare with your own measurements at the same starting pose.
+
 ## 2. Test a steering change
 
 1. In **Code**, choose **Digital follower · no calibration**. Click **Load example**, confirm replacement if prompted, and click **Use example arena** and **Run sketch**.
