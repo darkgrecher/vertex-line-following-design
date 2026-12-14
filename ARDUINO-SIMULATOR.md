@@ -71,11 +71,13 @@ Limits are 128 KiB source, 24,000 tokens, 100 parser nesting levels, 1,024 entri
 
 ## Building and testing
 
-Run from the project workspace.
+Run from the repository root with Node.js 22 or later.
 
-```powershell
-node design/robot-3d-source/build.mjs
-node --test design/robot-3d-source/arena-physics.test.mjs design/robot-3d-source/arena-calibration.test.mjs design/robot-3d-source/arena-placement.test.mjs design/robot-3d-source/sketch/runtime.test.mjs
+```sh
+cd robot-3d-source
+npm ci
+npm run build
+npm test
 ```
 
 The build embeds the worker, examples, JavaScript, styles, and textures in the standalone HTML. If a browser restricts workers from local files, the existing `preview.mjs` serves the same file from localhost.

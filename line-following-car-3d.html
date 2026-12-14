@@ -336,7 +336,55 @@
 
 <dialog id="pinDialog" class="pin-dialog" aria-labelledby="pinTitle"><div class="pin-top"><div class="pin-heading"><h2 id="pinTitle">Component pin labels</h2><button id="closePins" aria-label="Close pin diagram">×</button></div><div class="pin-tabs" role="tablist" aria-label="Pin diagrams"><button data-pin-tab="esp32" role="tab" aria-selected="true">ESP32 · 38 pins</button><button data-pin-tab="oled" role="tab" aria-selected="false">OLED · 4 pins</button><button data-pin-tab="regulator" role="tab" aria-selected="false">7805 · 3 pins</button><button data-pin-tab="buttons" role="tab" aria-selected="false">Buttons · CAL1/2</button><button data-pin-tab="wiring" role="tab" aria-selected="false">Connections</button></div></div><div class="pin-body"><div id="pinStatus" class="pin-status"></div><p id="pinNote" class="pin-note"></p><div id="pinContent" class="pin-content"></div><div id="pinFooter" class="pin-footer"></div></div></dialog>
 <dialog id="exportDialog" style="border:1px solid #436257;border-radius:14px;background:#132326;color:#e5eeeb;padding:20px;max-width:90vw"><div style="display:flex;align-items:center;justify-content:space-between;gap:30px;margin-bottom:15px"><strong>Your current 3D view</strong><button id="closeExport" aria-label="Close image preview" style="background:none;border:0;color:#b6d2c3;font-size:22px">×</button></div><img id="exportPreview" alt="Exported image of your current 3D car view" style="display:block;max-width:80vw;max-height:68vh;border-radius:7px"><div style="margin-top:15px"><a id="exportDownload" download="LineMavericks-3D-view.png" style="color:#85e2c5">Download PNG image ↓</a></div></dialog>
-<script>(()=>{/**
+<script>/*! LineMavericks source code
+MIT License
+
+Copyright (c) 2026 darkgrecher
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Embedded reference images and artwork are outside the scope of this license.
+
+Bundled Three.js
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+(()=>{/**
  * @license
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -4572,340 +4620,340 @@ void main() {
 \`,r:"\\r",t:"	",0:"\\0","\\\\":"\\\\",'"':'"',"'":"'"})[R]??l(d,"Unsupported escape \\\\"+R+"."));return d.value[0]==="'"?((B.length!==1||B.charCodeAt(0)>127)&&l(d,"Expected one ASCII character."),E(d,"literal",{value:B.charCodeAt(0),type:"char"})):E(d,"literal",{value:B,type:"text"})}let e=d.value,c=/^0[xb]/i.test(e);if(!c&&/[.ef]/i.test(e)){let B=/f$/i.test(e),F=Number(e.replace(/f$/i,""));return(!Number.isFinite(F)||B&&!Number.isFinite(Math.fround(F)))&&l(d,"Floating constant is out of range."),E(d,"literal",{value:B?Math.fround(F):F,type:B?"f32":"f64"})}let h=e.match(/[ul]+$/i)?.[0].toLowerCase()??"",g=e.slice(0,e.length-h.length),v=/^0\\d/.test(g);v&&/[89]/.test(g)&&l(d,"Invalid octal constant.");let N=v?parseInt(g,8):Number(g);(!Number.isSafeInteger(N)||N>4294967295||N>2147483647&&!c&&!v&&!h.includes("u"))&&l(d,"Integer constant is out of range for this subset. Use an unsigned suffix where appropriate.");let L=h.includes("u")||N>2147483647;return E(d,"literal",{value:N,type:h.includes("l")?L?"ulong":"long":L?"u32":"i32"})}function P(){let d=y(),e=d.value;if(["+","-","!","~","++","--","&"].includes(e))return E(d,"unary",{op:e,arg:x(P)});let c;if(e==="("){if(X.has(u().value)){let h=A();return m(")"),E(d,"cast",{to:h,arg:x(P)})}c=k(),m(")")}else if(["string","number"].includes(d.kind))c=D(d);else if(e==="true"||e==="false")c=E(d,"literal",{type:"bool",value:+(e==="true")});else if(d.kind==="name"&&!xt.has(e)){let h=f(".")?"."+w().value:"";c=E(d,"name",{name:e+h})}else l(d,'Expected an expression. Unsupported syntax near "'+e+'".');for(let h=0;h<40;h++)if(f("["))c=E(d,"index",{base:c,index:k()}),m("]");else if(f("(")){let g=[];if(!f(")")){do g.push(k());while(f(","));m(")")}c.kind!=="name"&&l(d,"Only named functions may be called."),X.has(c.name)&&g.length===1?c=E(d,"cast",{to:X.get(c.name),arg:g[0]}):c=E(d,"call",{name:c.name,args:g})}else if(["++","--"].includes(u().value))c=E(d,"unary",{op:y().value,arg:c,post:!0});else return c;l(d,"Expression has too many chained operations.")}function k(d=1){return x(()=>{let e=P(),c=0;for(;(Lt.get(u().value)??0)>=d;){let h=y(),g=Lt.get(h.value);if(++c>100&&l(h,"Expression is too complex."),h.value==="?"){let v=k();m(":"),e=E(h,"choose",{test:e,yes:v,no:k(1)})}else e=E(h,g===1?"assign":"binary",{op:h.value,left:e,right:k(g===1?g:g+1)})}return e})}function S(d,e){let c=[],h=e;do{let g;f("[")&&(g=u().value==="]"?null:k(),m("]"));let v;if(f("="))if(g!==void 0&&f("{")){for(v=[];u().value!=="}"&&(v.push(k()),!!f(",")););m("}")}else v=k();if(c.push(E(h,"decl",{...d,name:h.value,size:g,init:v})),!f(","))break;h=w()}while(!0);return m(";"),c}let T=()=>X.has(u().value)||["const","static"].includes(u().value);function _(){return x(()=>{let d=u(),e=d.value;if(f("{")){let h=[];for(;!f("}");)h.push(_());return E(d,"block",{list:h})}if(f(";"))return E(d,"empty");if(T())return E(d,"declarations",{list:S(I(),w())});if(f("if")){m("(");let h=k();return m(")"),E(d,"if",{test:h,yes:_(),no:f("else")?_():null})}if(f("while")){m("(");let h=k();return m(")"),E(d,"while",{test:h,body:_()})}if(f("do")){let h=_();m("while"),m("(");let g=k();return m(")"),m(";"),E(d,"do",{test:g,body:h})}if(f("for")){m("(");let h=T()?E(u(),"declarations",{list:S(I(),w())}):f(";")?null:E(u(),"expression",{value:k()});h?.kind==="expression"&&m(";");let g=u().value===";"?null:k();m(";");let v=u().value===")"?null:k();return m(")"),E(d,"for",{init:h,test:g,next:v,body:_()})}if(["break","continue"].includes(e))return y(),m(";"),E(d,e);if(f("return")){let h=u().value===";"?null:k();return m(";"),E(d,"return",{value:h})}let c=k();return m(";"),E(d,"expression",{value:c})})}for(;u().kind!=="end";){if(u().kind==="directive"){let g=y(),v=g.value.replace(/\\/\\/.*$/,"");if(/^#\\s*include\\s*(?:<Arduino\\.h>|"Arduino\\.h")\\s*$/.test(v))continue;if(/^#\\s*include\\s*(?:<BluetoothSerial\\.h>|"BluetoothSerial\\.h")\\s*$/.test(v)){p=!0;continue}let N=v.match(/^#\\s*define\\s+([A-Za-z_]\\w*)[ \\t]+(.+)$/);N||l(g,/^#\\s*include\\b/.test(v)?"Unsupported library. Arduino.h and a subset of BluetoothSerial.h are available.":"Unsupported preprocessor directive. Use a constant #define or const declaration."),(o.has(N[1])||xt.has(N[1])||X.has(N[1]))&&l(g,"Invalid or duplicate constant name.");let L=t,B=s;t=Dt(" ".repeat(v.indexOf(N[2]))+N[2]).map(F=>({...F,line:g.line,column:g.column+F.column-1})),s=0,o.set(N[1],k()),u().kind!=="end"&&l(u(),"Expected a constant expression."),t=L,s=B;continue}if(f("BluetoothSerial")){let g=w();p||l(g,"Add #include <BluetoothSerial.h> before declaring the BluetoothSerial object."),b&&l(g,"Only one global BluetoothSerial object is supported."),m(";"),b=g;continue}let d=I(),e=w();if(!f("(")){n.push(...S(d,e));continue}d.constant&&l(e,"Function return qualifiers are unsupported.");let c=[];if(!f(")")){if(u().value==="void"&&t[s+1].value===")")y();else do{let g=I(),v=u(),N=f("*")?"array":f("&")?"reference":"value",L=u().value===")"||u().value===","?null:w().value;f("[")&&(N!=="value"&&l(v,"Expected a single array or reference parameter."),m("]"),N="array"),c.push(E(v,"decl",{...g,name:L,pass:N}))}while(f(","));m(")")}let h=f(";")?null:_();h&&h.kind!=="block"&&l(h.at,"Expected a function body in braces."),a.push(E(e,"function",{...d,name:e.value,params:c,body:h}))}return{globals:n,functions:a,macros:o,bluetoothObject:b}}var z=(r,t,s)=>({type:r,arity:t,profile:s});var Y=new Map(Object.entries({LOW:0,HIGH:1,INPUT:1,OUTPUT:3,INPUT_PULLUP:5,DEC:10,HEX:16,OCT:8,BIN:2})),ot=new Map(Object.entries({pinMode:z("void",2),digitalWrite:z("void",2),digitalRead:z("i32",1),analogRead:z("u16",1),analogReadResolution:z("void",1),analogWrite:z("void",2,"3.x"),ledcSetup:z("f64",3,"2.x"),ledcAttachPin:z("void",2,"2.x"),ledcAttach:z("bool",3,"3.x"),ledcWrite:z("void",2),millis:z("ulong",0),micros:z("ulong",0),delay:z("void",1),delayMicroseconds:z("void",1),min:z(null,2),max:z(null,2),abs:z(null,1),constrain:z(null,3),map:z("long",5),"Serial.begin":z("void",1),"Serial.print":z("u32",[1,2]),"Serial.println":z("u32",[0,1,2]),"Serial.write":z("u32",1)})),Rt=new Map(Object.entries({begin:z("bool",[0,1,2,3]),end:z("void",0),available:z("i32",0),peek:z("i32",0),read:z("i32",0),hasClient:z("bool",0),connected:z("bool",[0,1]),disconnect:z("bool",0),readStringUntil:z("text",1),setTimeout:z("void",1),print:z("u32",[1,2]),println:z("u32",[0,1,2]),write:z("u32",1)}));var lt=r=>r==="f32"||r==="f64",Z=r=>["u8","u16","u32","ulong"].includes(r),it=r=>!!r&&!["text","void","array"].includes(r),kt=r=>it(r)&&!lt(r),V=r=>["bool","char","i8","u8","i16","u16"].includes(r)?"i32":r;function ht(r,t){return r==="f64"||t==="f64"?"f64":r==="f32"||t==="f32"?"f32":(r=V(r),t=V(t),r==="ulong"||t==="ulong"?"ulong":r==="long"||t==="long"?Z(r)||Z(t)?"ulong":"long":Z(r)||Z(t)?"u32":"i32")}var se={char:8,i8:8,u8:8,i16:16,u16:16,i32:32,u32:32,long:32,ulong:32};function M(r,t,s){if(t==="text")return typeof r!="string"&&l(s,"Expected text."),r.length>4096&&l(s,"String exceeds the 4,096-character limit."),r;if((typeof r!="number"||!Number.isFinite(r))&&l(s,"Expected a finite numeric value."),t==="bool")return+(r!==0);if(lt(t)){let o=t==="f32"?Math.fround(r):r;return Number.isFinite(o)||l(s,"Floating-point overflow."),o}let i=se[t];i||l(s,"Unsupported conversion.");let n=2**i,a=(Math.trunc(r)%n+n)%n;return!Z(t)&&a>=n/2?a-n:a}function j(r,t,s){return["i32","long"].includes(t)&&(r<-2147483648||r>2147483647)&&l(s,"Signed 32-bit arithmetic overflow."),M(r,t,s)}function ut(r,t,s,i,n){let a=Z(i);switch(r){case"+":return j(t+s,i,n);case"-":return j(t-s,i,n);case"*":return a?Math.imul(t,s)>>>0:j(t*s,i,n);case"/":case"%":return s===0&&l(n,"Division by zero."),t===-2147483648&&s===-1&&["i32","long"].includes(i)&&l(n,"Signed 32-bit arithmetic overflow."),r==="%"?M(t%s,i,n):j(kt(i)?Math.trunc(t/s):t/s,i,n);case"==":return+(t===s);case"!=":return+(t!==s);case"<":return+(t<s);case">":return+(t>s);case"<=":return+(t<=s);case">=":return+(t>=s);case"&":return M(t&s,i,n);case"|":return M(t|s,i,n);case"^":return M(t^s,i,n);case"<<":case">>":return(s<0||s>31)&&l(n,"Shift count must be between 0 and 31."),r==="<<"?(!a&&t<0&&l(n,"Signed left shift of a negative value."),M(t<<s,i,n)):a?t>>>s:t>>s;default:l(n,"Unsupported operator "+r+".")}}function _t(r,t){let s=r.trim().split(/\\s+/);return(s.length>32||s.some(i=>i!=="%f"&&i!=="%d"))&&l(t,"sscanf supports up to 32 whitespace-separated %f and %d conversions."),s.map(i=>i==="%f"?"f32":"i32")}function Wt(r,t,s,i){let n=r.split("\\0",1)[0],a=0,o=0,p=/[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?/y,b=/[+-]?\\d+/y;for(let[u,y]of s){for(;a<n.length&&/[ \\t\\r\\n\\v\\f]/.test(n[a]);)a++;if(a===n.length)return o||-1;let f=t[o],m=f==="f32"?p:b;m.lastIndex=a;let w=m.exec(n);if(!w)break;let x=Number(w[0]);f==="i32"&&(x<-2147483648||x>2147483647)&&l(i,"sscanf integer is outside the signed 32-bit range."),u[y]=M(x,f,i),o++,a=m.lastIndex}return o}function ct(r,t="3.x"){["2.x","3.x"].includes(t)||l(null,"Choose Arduino-ESP32 2.x or 3.x.");let s=Bt(r),i=s.bluetoothObject?.value,n=new Map,a=[new Map],o=new Map,p=new Set,b=a[0],u=0,y=e=>{for(let c=a.length-1;c>=0;c--)if(a[c].has(e))return a[c].get(e)};function f(e){a.push(new Map);try{return e()}finally{a.pop()}}function m(e){let c=a.at(-1);(e.type==="void"||c.has(e.name)||e.name===i||ot.has(e.name)||Y.has(e.name)||s.macros.has(e.name)||c===b&&n.has(e.name))&&l(e.at,"Invalid or duplicate declaration of "+e.name+"."),e.id=u++,c.set(e.name,e)}i&&(i==="Serial"||Y.has(i)||s.macros.has(i))&&l(s.bluetoothObject,"Choose a different name for the BluetoothSerial object.");for(let e of s.functions){(e.name===i||ot.has(e.name)||Y.has(e.name)||s.macros.has(e.name))&&l(e.at,"Reserved function name.");for(let h of e.params)(h.type==="void"||h.persistent||e.body&&!h.name)&&l(h.at,"Expected a named parameter in the function definition."),h.pass!=="value"&&(!it(h.type)||h.pass==="reference"&&h.constant)&&l(h.at,"Use a numeric array parameter or a mutable numeric reference.");let c=n.get(e.name);c&&(c.type!==e.type||c.params.length!==e.params.length||c.params.some((h,g)=>h.type!==e.params[g].type||h.pass!==e.params[g].pass||h.pass==="array"&&h.constant!==e.params[g].constant)||c.body&&e.body)&&l(e.at,"Conflicting function declaration. Overloads are unsupported."),(!c||e.body)&&n.set(e.name,e)}for(let e of["setup","loop"]){let c=n.get(e);(!c?.body||c.type!=="void"||c.params.length)&&l(c?.at,"Define void "+e+"() with a function body.")}let w=e=>{it(e.type)||l(e.at,"Expected a numeric expression.")},x=e=>{kt(e.type)||l(e.at,"Expected an integer expression.")},A=(e,c)=>{c!=="text"?w(e):e.type!=="text"&&l(e.at,"Expected a String or text expression.")},I=e=>{(!["name","index"].includes(e.kind)||!e.binding||e.binding.constant||e.type==="array")&&l(e.at,"Assignment needs a writable scalar or array element.")};function D(e,c){if(o.has(e))return o.get(e);(p.has(e)||p.size>=64)&&l(c,"Circular or excessively nested #define."),p.add(e);let h=s.macros.get(e);S(h,!0);let g=T(h);p.delete(e);let v={type:h.type,value:g};return o.set(e,v),v}function P(e,c,h){let g=e.effects??new Map,v=c.effects??new Map;for(let[N,L]of g)v.has(N)&&(L||v.get(N))&&l(h,"Separate conflicting reads and writes into different statements.")}function k(e,c,h){let g=new Map;for(let v of c)for(let[N,L]of v?.effects??[])g.set(N,L||g.get(N)||!1);h!==void 0&&g.set(h,!0),e.effects=g}function S(e,c=!1){let h=g=>S(g,c);switch(e.kind){case"literal":break;case"name":{if(Y.has(e.name))Object.assign(e,{type:"i32",fixed:Y.get(e.name)});else if(s.macros.has(e.name)){let{type:g,value:v}=D(e.name,e.at);Object.assign(e,{type:g,fixed:v})}else{let g=!c&&y(e.name);g||l(e.at,"Unknown name "+e.name+"."),Object.assign(e,{binding:g,type:g.length!==void 0||g.pass==="array"?"array":g.type}),e.effects=new Map([[g.id,!1]])}break}case"index":h(e.base),h(e.index),x(e.index),(e.base.type!=="array"||e.base.kind!=="name")&&l(e.at,"Expected a fixed-size array."),Object.assign(e,{binding:e.base.binding,type:e.base.binding.type}),k(e,[e.base,e.index]);break;case"cast":h(e.arg),w(e.arg),it(e.to)||l(e.at,"Expected a numeric cast target."),e.type=e.to,k(e,[e.arg]);break;case"unary":e.op==="&"&&l(e.at,"Address-of is supported only for sscanf output arguments."),h(e.arg),w(e.arg),e.op==="~"&&x(e.arg),["++","--"].includes(e.op)?(I(e.arg),e.type=e.arg.type,k(e,[e.arg],e.arg.binding.id)):(e.type=e.op==="!"?"bool":V(e.arg.type),k(e,[e.arg]));break;case"assign":case"binary":{h(e.left),h(e.right);let g=e.kind==="assign",v=g?e.op.slice(0,-1):e.op;g&&e.op==="="&&e.left.type==="text"||w(e.left),A(e.right,e.left.type==="text"&&g&&e.op==="="?"text":"i32"),g?(I(e.left),e.right.effects?.get(e.left.binding.id)&&l(e.at,"Separate multiple writes to the same variable."),e.left.kind==="index"&&P(e.left.index,e.right,e.at)):["&&","||"].includes(v)||P(e.left,e.right,e.at),["%","&","|","^","<<",">>"].includes(v)&&(x(e.left),x(e.right)),e.op!=="="&&(e.operandType=["<<",">>"].includes(v)?V(e.left.type):ht(e.left.type,e.right.type)),e.type=g?e.left.type:["==","!=","<",">","<=",">=","&&","||"].includes(v)?"bool":e.operandType,k(e,[e.left,e.right],g?e.left.binding.id:void 0);break}case"choose":h(e.test),h(e.yes),h(e.no),w(e.test),(e.yes.type!=="text"||e.no.type!=="text")&&[e.yes,e.no].forEach(w),e.type=e.yes.type===e.no.type?e.yes.type:ht(e.yes.type,e.no.type),k(e,[e.test,e.yes,e.no]);break;case"call":{c&&l(e.at,"A #define must be a constant expression.");let[g,v]=e.name.split(".");if(e.name==="sscanf"&&!n.has(e.name)&&!y(e.name)){let[R,U,...st]=e.args;(!R||U?.kind!=="literal"||U.type!=="text")&&l(e.at,'Use sscanf(text, "format", &output, ...) with a literal format.'),h(R),A(R,"text");let W=_t(U.value,U.at);st.length!==W.length&&l(e.at,"sscanf needs one output argument for each conversion.");for(let[K,q]of st.entries())(q.kind!=="unary"||q.op!=="&")&&l(q.at,"Pass each sscanf output as &variable."),h(q.arg),I(q.arg),q.arg.type!==W[K]&&l(q.at,"sscanf %f needs a float and %d needs an int."),k(q,[q.arg],q.arg.binding.id);e.scanTypes=W,e.type="i32",k(e,e.args);break}if(v==="c_str"&&y(g)?.type==="text"){e.args.length&&l(e.at,"String.c_str() takes no arguments."),e.stringReceiver=h({kind:"name",name:g,at:e.at}),A(e.stringReceiver,"text"),e.type="text",k(e,[e.stringReceiver]);break}let N=v&&g===i,L=N?Rt.get(v):ot.get(e.name),B=n.get(e.name);N&&!L&&l(e.at,"Unsupported BluetoothSerial method "+v+" in the simulator."),!L&&!B?.body&&l(e.at,"Unsupported or undefined function "+e.name+"."),N&&(e.bluetoothMethod=v),y(e.name)&&l(e.at,e.name+" refers to a variable."),L?.profile&&L.profile!==t&&l(e.at,e.name+" requires Arduino-ESP32 "+L.profile+".");let F=[L?.arity??B.params.length].flat();F.includes(e.args.length)||l(e.at,"Expected "+F.join(" or ")+" argument(s) for "+e.name+".");for(let R=0;R<e.args.length;R++){let U=e.args[R];h(U);let st=N?["begin","print","println","write"].includes(v):["Serial.print","Serial.println","Serial.write"].includes(e.name),W=B?.params[R];W?.pass==="array"?(U.type!=="array"||U.kind!=="name"||U.binding.type!==W.type||!W.constant&&U.binding.constant)&&l(U.at,"Pass a matching fixed-size array to "+W.name+"."):W?.pass==="reference"?(I(U),U.type!==W.type&&l(U.at,"Pass a writable "+W.name+" argument of the same type as its reference parameter."),k(U,[U],U.binding.id)):R===0&&st&&U.type==="text"||A(U,W?.type??"i32");for(let K=0;K<R;K++)P(e.args[K],U,e.at)}e.fn=B,e.type=e.name==="ledcWrite"&&t==="3.x"?"bool":B?.type??L.type??e.args.reduce((R,U)=>ht(R,U.type),e.args[0]?.type),k(e,e.args);break}default:l(e.at,"Unsupported expression.")}return e}function T(e){switch(e.kind){case"literal":return e.value;case"name":if("fixed"in e)return e.fixed;if(e.binding.constant&&"fixed"in e.binding)return e.binding.fixed;break;case"cast":return M(T(e.arg),e.to,e.at);case"choose":return M(T(e.test)?T(e.yes):T(e.no),e.type,e.at);case"unary":{if(["++","--"].includes(e.op))break;let c=T(e.arg);return e.op==="!"?+!c:e.op==="~"?M(~c,e.type,e.at):j(e.op==="-"?-c:c,e.type,e.at)}case"binary":{let c=T(e.left);if(e.op==="&&")return+(!!c&&!!T(e.right));if(e.op==="||")return+(!!c||!!T(e.right));let h=T(e.right);return ut(e.op,M(c,e.operandType,e.at),["<<",">>"].includes(e.op)?h:M(h,e.operandType,e.at),e.operandType,e.at)}}l(e.at,"Expected a compile-time numeric constant.")}function _(e,c=!1){if(e.size!==void 0){e.type==="text"&&l(e.at,"String arrays are unsupported."),e.size&&(S(e.size),x(e.size));let h=e.size?T(e.size):Array.isArray(e.init)?e.init.length:0;(!Number.isInteger(h)||h<1||h>1024)&&l(e.at,"Array size must be a constant between 1 and 1024."),e.init!==void 0&&(!Array.isArray(e.init)||e.init.length>h)&&l(e.at,"Use a brace initializer that fits the array."),e.length=h}if(e.constant&&e.init===void 0&&l(e.at,"Initialize the const variable."),m(e),e.init!==void 0){let h=Array.isArray(e.init)?e.init:[e.init];for(let g of h)S(g),A(g,e.type);if(c||e.constant&&e.length===void 0)if(c){let g=h.map(v=>M(T(v),e.type,v.at));e.initialValues=g,e.constant&&e.length===void 0&&(e.fixed=g[0])}else try{e.fixed=M(T(e.init),e.type,e.at)}catch{}}}function d(e,c,h=0){let g=v=>{v&&w(S(v))};switch(e.kind){case"empty":break;case"block":f(()=>e.list.forEach(v=>d(v,c,h)));break;case"declarations":e.list.forEach(v=>_(v));break;case"expression":S(e.value);break;case"if":g(e.test),f(()=>d(e.yes,c,h)),e.no&&f(()=>d(e.no,c,h));break;case"while":case"do":g(e.test),f(()=>d(e.body,c,h+1));break;case"for":f(()=>{e.init&&d(e.init,c,h),g(e.test),e.next&&S(e.next),f(()=>d(e.body,c,h+1))});break;case"break":case"continue":h||l(e.at,e.kind+" must be inside a loop.");break;case"return":!!e.value==(c.type==="void")&&l(e.at,c.type==="void"?"Return without a value from void.":"Return a value from "+c.name+"."),e.value&&A(S(e.value),c.type);break}}for(let[e,c]of s.macros)D(e,c.at);for(let e of s.globals)_(e,!0);for(let e of n.values())e.body&&f(()=>{e.params.forEach(m),e.body.list.forEach(c=>d(c,e))});return{globals:s.globals,functions:n,bluetoothObject:i}}var J=4096,St=new TextEncoder,ne=new TextDecoder,dt=class{constructor(){this.name=null,this.connected=!1,this.input=new Uint8Array(J),this.head=0,this.size=0,this.output="",this.dropped=0,this.timeout=1e3}setConnected(t){if(typeof t!="boolean")throw new Error("Invalid Bluetooth connection state.");return t&&this.name===null?!1:(this.connected=t,t||(this.head=0,this.size=0),!0)}receive(t){if(typeof t!="string"||t.length>J)throw new Error("Bluetooth input exceeds the message limit.");if(!this.connected)return 0;let s=St.encode(t),i=Math.min(s.length,J-this.size);for(let n=0;n<i;n++)this.input[(this.head+this.size+n)%J]=s[n];return this.size+=i,i}write(t,s=St.encode(t).length){return this.connected?(this.output.length+t.length>65536?this.dropped++:this.output+=t,s):0}drain(){let t={text:this.output,dropped:this.dropped};return this.output="",this.dropped=0,t}snapshot(){return{name:this.name,connected:this.connected,queued:this.size}}begin(t,s){let[i,n]=t;return n&&l(s,'BluetoothSerial master mode requires a real Bluetooth peer. Use the Arena client with begin("name").'),typeof i=="string"&&St.encode(i).length>248&&l(s,"Bluetooth device name exceeds 248 bytes."),this.name=typeof i=="string"&&i?i:"ESP32",1}read(t){if(!this.size)return-1;let s=this.input[this.head];return t||(this.head=(this.head+1)%J,this.size--),s}*readStringUntil(t,s,i){let n=[],a=s()+this.timeout;for(;;){let o=this.read(!1);if(o===t)break;if(o>=0)n.length>=J&&l(i,"Bluetooth string exceeds 4,096 bytes."),n.push(o),a=s()+this.timeout,yield;else{if(s()>=a)break;yield{wake:s()+1}}}return ne.decode(Uint8Array.from(n))}};var ft=[25,26,27,14,12],At=[32,33],Ft=[[2,4,16],[19,18,5]],Mt=17,re=[0,1,2,3,4,5,12,13,14,15,16,17,18,19,21,22,23,25,26,27,32,33,34,35,36,39],ae=new Set([34,35,36,39,...ft,...At]),oe=[34,35,36,39],jt=new Map([[1,"INPUT"],[5,"INPUT_PULLUP"],[3,"OUTPUT"]]);function Ht(r,t,s){let[i,n]=t,a=r.args[0]?.type,o="";if(a==="text")t.length>1&&l(r.at,"A string takes only one argument."),o=i;else if(a==="char"&&n===void 0)o=String.fromCharCode(i&255);else if(a&&lt(a)){let p=n??2;(!Number.isInteger(p)||p<0||p>12)&&l(r.at,"Floating print precision must be 0 to 12."),o=i.toFixed(p)}else a&&(n!==void 0&&![2,8,10,16].includes(n)&&l(r.at,"Supported integer print bases are BIN, OCT, DEC and HEX."),o=(n&&n!==10?i>>>0:i).toString(n??10).toUpperCase());return s?o+\`
 \`:o}var pt=class{constructor(t){this.config=t,this.now=0,this.modes=new Map,this.levels=new Map,this.pwm=new Map,this.channels=new Map,this.buttons=[!1,!1],this.samples=[],this.resolution=12,this.serial=[],this.serialLength=0,this.serialDropped=0,this.bluetooth=new dt}pin(t,s,i=!1){return re.includes(t)||l(s,"GPIO "+t+" is outside the supported ESP32 pin map."),i&&ae.has(t)&&l(s,"GPIO "+t+" is reserved for an input in this wiring."),t}mode(t){return this.modes.get(t)??1}level(t){if(this.mode(t)===3)return this.levels.get(t)??0;let s=ft.indexOf(t),i=At.indexOf(t);return s>=0?this.samples[s]?.level??0:i>=0?+!this.buttons[i]:+(this.mode(t)===5)}setSamples(t){this.samples=t.map(s=>{let i=s<this.config.threshold,n=Number(this.config.darkHigh?i:!i);return{raw:s,detected:i,level:n}})}pwmSetup(t,s,i){return(!Number.isInteger(t)||t<1||t>1e6||!Number.isInteger(s)||s<1||s>20)&&l(i,"PWM needs a positive frequency up to 1 MHz and 1 to 20 resolution bits."),{freq:t,bits:s,duty:0}}duty(t){let s=this.pwm.get(t);return s?s.duty/(2**s.bits-1):this.mode(t)===3?this.level(t):0}motors(){let t=this.level(Mt)===1&&this.mode(Mt)===3;return Ft.map(([s,i,n],a)=>{let o=this.mode(i)===3?this.level(i):0,p=this.mode(n)===3?this.level(n):0,b=this.duty(s),u=(o-p)*this.config.polarity[a],y=t?o===0&&p===0?"Stop":o===p||b===0?"Brake":u>0?"Forward":"Reverse":"Standby";return{pin:s,duty:b,state:y,speed:t?u*b*this.config.maxSpeed:0}})}writeSerial(t){return this.serialLength+t.length>65536||this.serial.length>=2e3?this.serialDropped++:(this.serial.push({time:this.now,text:t}),this.serialLength+=t.length),t.length}drainSerial(){let t={chunks:this.serial,dropped:this.serialDropped};return this.serial=[],this.serialLength=0,this.serialDropped=0,t}*readBluetoothString(t,s){return yield*this.bluetooth.readStringUntil(M(t,"u8",s),()=>this.now,s)}invoke(t,s){let i=t.at,[n,a,o,p,b]=s;if(t.bluetoothMethod)return this.invokeBluetooth(t,s);switch(t.name){case"pinMode":{this.pin(n,i,a===3),(!jt.has(a)||a===5&&oe.includes(n))&&l(i,"Unsupported mode for GPIO "+n+"."),this.pwm.delete(n),this.modes.set(n,a);return}case"digitalWrite":this.pin(n,i,!0),(this.mode(n)!==3||this.pwm.has(n))&&l(i,"Set GPIO "+n+" to a digital OUTPUT before writing it."),this.levels.set(n,+(a!==0));return;case"digitalRead":return this.level(this.pin(n,i));case"analogReadResolution":(!Number.isInteger(n)||n<1||n>16)&&l(i,"ADC resolution must be 1 to 16 bits."),this.resolution=n;return;case"analogRead":{let u=ft.indexOf(n);u<0&&l(i,"Analog input is only modeled for the five IR GPIOs.");let y=this.samples[u],f=this.config.sensor==="analog"?y.raw:4095*y.level,m=2**(this.resolution-12);return f===4095?2**this.resolution-1:Math.floor(f*m)}case"analogWrite":{this.pin(n,i,!0),!this.pwm.has(n)&&this.pwm.size>=16&&l(i,"All 16 modeled LEDC outputs are in use.");let u=this.pwm.get(n)??this.pwmSetup(1e3,8,i);(!Number.isInteger(a)||a<0||a>=2**u.bits)&&l(i,"PWM duty is outside the configured resolution."),this.pwm.set(n,u),this.modes.set(n,3),u.duty=a;return}case"ledcSetup":return(!Number.isInteger(n)||n<0||n>15)&&l(i,"LEDC channel must be 0 to 15."),this.channels.has(n)&&l(i,"This simulator requires each LEDC channel to be set up once per run."),this.channels.set(n,this.pwmSetup(a,o,i)),a;case"ledcAttachPin":this.pin(n,i,!0),this.channels.has(a)||l(i,"Call ledcSetup for channel "+a+" before attaching it."),this.pwm.set(n,this.channels.get(a)),this.modes.set(n,3);return;case"ledcAttach":return this.pin(n,i,!0),this.pwm.has(n)&&l(i,"GPIO "+n+" already has a PWM output."),this.pwm.size>=16&&l(i,"All 16 modeled LEDC outputs are in use."),this.pwm.set(n,this.pwmSetup(a,o,i)),this.modes.set(n,3),1;case"ledcWrite":{let u=this.config.profile==="2.x",y=(u?this.channels:this.pwm).get(n);return y||l(i,"Configure the LEDC "+(u?"channel":"pin")+" before writing it."),(!Number.isInteger(a)||a<0||a>=2**y.bits)&&l(i,"PWM duty is outside the configured resolution."),y.duty=a,1}case"millis":return this.now>>>0;case"micros":return this.now*1e3>>>0;case"delay":case"delayMicroseconds":{let u=M(n,"ulong",i);return{wake:this.now+Math.max(1,Math.ceil(u/(t.name==="delay"?1:1e3)))}}case"min":case"max":case"constrain":{let u=M(n,t.type,i),y=M(a,t.type,i);if(t.name==="min")return Math.min(u,y);if(t.name==="max")return Math.max(u,y);let f=M(o,t.type,i);return y>f&&l(i,"constrain lower bound exceeds upper bound."),Math.min(Math.max(u,y),f)}case"abs":return j(Math.abs(n),t.type,i);case"map":{let[u,y,f,m,w]=[n,a,o,p,b].map(S=>BigInt(M(S,"long",i)));y===f&&l(i,"map input range must have nonzero width.");let x=u-y,A=w-m,I=f-y,D=x*A,P=D/I+m,k=S=>S>=-2147483648n&&S<=2147483647n;return[x,A,I,D,P].every(k)||l(i,"map signed 32-bit arithmetic overflow."),Number(P)}case"Serial.begin":(!Number.isInteger(n)||n<=0)&&l(i,"Serial baud rate must be a positive integer.");return;case"Serial.print":case"Serial.println":return this.writeSerial(Ht(t,s,t.name==="Serial.println"));case"Serial.write":return this.writeSerial(typeof n=="string"?n:String.fromCharCode(M(n,"u8",i)));default:l(i,"Unsupported Arduino API.")}}invokeBluetooth(t,s){let i=this.bluetooth,[n]=s;switch(t.bluetoothMethod){case"begin":return i.begin(s,t.at);case"end":i.setConnected(!1),i.name=null;return;case"available":return i.size;case"read":return i.read(!1);case"peek":return i.read(!0);case"setTimeout":(!Number.isInteger(n)||n<0||n>6e4)&&l(t.at,"Bluetooth timeout must be 0 to 60,000 milliseconds."),i.timeout=n;return;case"connected":return n!==void 0&&n!==0&&l(t.at,"Use connected() or connected(0) for an immediate Bluetooth state check."),Number(i.connected);case"hasClient":return Number(i.connected);case"disconnect":{let a=i.connected;return i.setConnected(!1),Number(a)}case"print":case"println":{let a=t.bluetoothMethod==="println";return i.write(Ht(t,s,!1)+(a?\`\\r
 \`:""))}case"write":return typeof n=="string"?i.write(n):i.write(String.fromCharCode(M(n,"u8",t.at)),1);default:l(t.at,"Unsupported BluetoothSerial method.")}}pinSnapshot(){return[...new Set([...Ft.flat(),Mt,...ft,...At,...this.modes.keys()])].sort((t,s)=>t-s).map(t=>({pin:t,mode:this.pwm.has(t)?"PWM":jt.get(this.mode(t)),level:this.pwm.has(t)?null:this.level(t),duty:this.pwm.has(t)?this.duty(t):null}))}};var $t=Symbol("uninitialized"),gt=class{constructor(t,s){this.program=t,this.board=s,this.globals={cells:new Map,parent:null},this.statics=new Map,this.callDepth=0,this.cellsUsed=0,this.phase="setup";for(let i of t.globals)this.globals.cells.set(i.id,this.cell(i,!0,i.initialValues??[]));this.execution=this.run()}cell(t,s,i){this.cellsUsed+=t.length??1,this.cellsUsed>32768&&l(t.at,"Interpreter variable storage limit exceeded.");let n=t.type==="text"?"":s||i.length?0:$t;return{value:t.length===void 0?i[0]??n:Array.from({length:t.length},(a,o)=>i[o]??n)}}*scope(t,s){let i={cells:new Map,parent:t};try{return yield*s(i)}finally{for(let n of i.cells.values())!n.persistent&&!n.borrowed&&(this.cellsUsed-=Array.isArray(n.value)?n.value.length:1)}}getCell(t,s,i){for(let n=t;n;n=n.parent)if(n.cells.has(s.id))return n.cells.get(s.id);l(i,"Variable "+s.name+" is unavailable.")}*target(t,s){let i=this.getCell(s,t.binding,t.at);if(t.kind==="name")return i.target??[i,"value"];let n=yield*this.evaluate(t.index,s);return(n<0||n>=i.value.length)&&l(t.at,"Array index "+n+" is outside "+t.binding.name+"."),[i.value,n]}read(t,s,i){let n=t[s];return n===$t&&l(i,"Read of an uninitialized variable or array element."),n}operation(t,s,i,n){let a=t.operandType;return ut(s,M(i,a,t.at),["<<",">>"].includes(s)?n:M(n,a,t.at),a,t.at)}*evaluate(t,s){switch(yield,t.kind){case"literal":return t.value;case"name":case"index":{if("fixed"in t)return t.fixed;let[i,n]=yield*this.target(t,s);return this.read(i,n,t.at)}case"cast":return M(yield*this.evaluate(t.arg,s),t.to,t.at);case"choose":{let i=(yield*this.evaluate(t.test,s))?t.yes:t.no;return M(yield*this.evaluate(i,s),t.type,t.at)}case"unary":{if(["++","--"].includes(t.op)){let[n,a]=yield*this.target(t.arg,s),o=this.read(n,a,t.at),p=j(o+(t.op==="++"?1:-1),V(t.type),t.at);return n[a]=M(p,t.type,t.at),t.post?o:n[a]}let i=yield*this.evaluate(t.arg,s);return t.op==="!"?+!i:t.op==="~"?M(~i,t.type,t.at):j(t.op==="-"?-i:i,t.type,t.at)}case"binary":{let i=yield*this.evaluate(t.left,s);if(t.op==="&&"&&!i)return 0;if(t.op==="||"&&i)return 1;let n=yield*this.evaluate(t.right,s);return["||","&&"].includes(t.op)?+!!n:this.operation(t,t.op,i,n)}case"assign":{let i=yield*this.evaluate(t.right,s),[n,a]=yield*this.target(t.left,s),o=t.op==="="?i:this.operation(t,t.op.slice(0,-1),this.read(n,a,t.at),i);return n[a]=M(o,t.left.type,t.at),n[a]}case"call":{if(t.stringReceiver)return yield*this.evaluate(t.stringReceiver,s);if(t.scanTypes){let a=yield*this.evaluate(t.args[0],s),o=[];for(let p of t.args.slice(2))o.push(yield*this.target(p.arg,s));return Wt(a,t.scanTypes,o,t.at)}let i=[];for(let[a,o]of t.args.entries())t.fn?.params[a].pass==="reference"?i.push(yield*this.target(o,s)):i.push(yield*this.evaluate(o,s));if(t.fn)return yield*this.call(t.fn,i,t.at);if(t.bluetoothMethod==="readStringUntil")return yield*this.board.readBluetoothString(i[0],t.at);let n=this.board.invoke(t,i);return n?.wake!==void 0&&(yield n),t.type==="void"?void 0:M(n,t.type,t.at)}}l(t.at,"Invalid interpreter instruction.")}*declare(t,s){if(t.persistent&&this.statics.has(t.id)){s.cells.set(t.id,this.statics.get(t.id));return}let i=this.cell(t,t.persistent,[]);if(s.cells.set(t.id,i),t.init!==void 0)if(t.length===void 0)i.value=M(yield*this.evaluate(t.init,s),t.type,t.at);else{for(let n=0;n<t.init.length;n++)i.value[n]=M(yield*this.evaluate(t.init[n],s),t.type,t.at);i.value.fill(0,t.init.length)}t.persistent&&(i.persistent=!0,this.statics.set(t.id,i))}*statements(t,s){for(let i of t){let n=yield*this.execute(i,s);if(n)return n}}*loop(t,s){t.init&&(yield*this.execute(t.init,s));let i=!0;for(;i&&t.kind==="do"||!t.test||(yield*this.evaluate(t.test,s));){i=!1;let n=yield*this.scope(s,a=>this.execute(t.body,a));if(n?.kind==="return")return n;if(n?.kind==="break")return;t.next&&(yield*this.evaluate(t.next,s))}}*execute(t,s){switch(yield,t.kind){case"empty":return;case"block":return yield*this.scope(s,i=>this.statements(t.list,i));case"declarations":for(let i of t.list)yield*this.declare(i,s);return;case"expression":yield*this.evaluate(t.value,s);return;case"if":{let i=(yield*this.evaluate(t.test,s))?t.yes:t.no;return i?yield*this.scope(s,n=>this.execute(i,n)):void 0}case"for":return yield*this.scope(s,i=>this.loop(t,i));case"while":case"do":return yield*this.loop(t,s);case"break":case"continue":return{kind:t.kind};case"return":return{kind:"return",value:t.value?yield*this.evaluate(t.value,s):void 0}}}*call(t,s,i){++this.callDepth>64&&l(i,"Function call depth exceeds 64.");try{let n=yield*this.scope(this.globals,function*(a){return t.params.forEach((o,p)=>{let b;o.pass==="array"?b={borrowed:!0,value:s[p]}:o.pass==="reference"?b={borrowed:!0,target:s[p]}:b=this.cell(o,!1,[M(s[p],o.type,i)]),a.cells.set(o.id,b)}),yield*this.statements(t.body.list,a)}.bind(this));return t.type==="void"?void 0:(n||l(t.at,t.name+" ended without returning a value."),M(n.value,t.type,i))}finally{this.callDepth--}}*run(){for(yield*this.call(this.program.functions.get("setup"),[]),this.phase="loop";;)yield*this.call(this.program.functions.get("loop"),[]),yield}watch(t){return t.map(s=>{let i=/^([A-Za-z_]\\w*)(?:\\[(\\d+)\\])?$/.exec(s),n=i&&this.program.globals.find(p=>p.name===i[1]);if(!n)return{name:s,value:null};let a=this.globals.cells.get(n.id).value,o=Array.isArray(a)?a[Number(i[2])]:i[2]===void 0?a:null;return{name:s,value:typeof o=="number"||typeof o=="string"?o:null}})}};var le=["dextron","combined","black-solid","black-dashed","white-solid","white-dashed"],he={profile:"3.x",sensor:"digital",threshold:2400,darkHigh:!1,maxSpeed:.6,polarity:[1,1]},Gt=r=>Number.isFinite(r)&&Math.abs(r)<1e9,mt=class{constructor({source:t,style:s,pose:i,lights:n,config:a}){if(!le.includes(s))throw new Error("Unknown arena layout.");if(!i||!tt(i.x,i.z)||!Gt(i.heading))throw new Error("Sketch start must be on the arena.");this.config={...he,...a};let o=this.config;if(!["analog","digital"].includes(o.sensor)||!Number.isInteger(o.threshold)||o.threshold<0||o.threshold>4095||typeof o.darkHigh!="boolean"||!(o.maxSpeed>=.05&&o.maxSpeed<=1.5)||!Array.isArray(o.polarity)||o.polarity.length!==2||!o.polarity.every(b=>b===1||b===-1))throw new Error("Invalid virtual hardware settings.");this.board=new pt(o),this.initial={style:s,pose:{...i},config:{...o}},this.drive=new nt(s==="dextron"?Ot():Pt()),this.drive.surfaceStyle=s,this.watches=[],this.events=[],this.eventsDropped=0,this.lights=Tt(),this.setLighting(n,!1),this.initial.lights=this.lights,this.setPose(i,!1);let p=ct(t,o.profile);this.hasBluetooth=!!p.bluetoothObject,this.vm=new gt(p,this.board),this.state="running-setup",this.wake=0}record(t,s){if(this.events.length===4096){this.eventsDropped++;return}this.events.push({time:this.board.now,kind:t,value:s})}setLighting(t,s=!0){if(!Array.isArray(t)||t.length!==4||!t.every(i=>i&&Number.isFinite(i.intensity)&&Number.isFinite(i.ir)&&i.intensity>=0&&i.intensity<=3&&i.ir>=0&&i.ir<=1))throw new Error("Invalid arena lighting.");this.lights=this.lights.map((i,n)=>({...i,intensity:t[n].intensity,ir:t[n].ir})),s&&this.record("lighting",this.lights),this.sample()}setButton(t,s){if(![0,1].includes(t)||typeof s!="boolean")throw new Error("Invalid simulated button event.");this.board.buttons[t]!==s&&(this.board.buttons[t]=s,this.record("button",{index:t,pressed:s}))}setBluetoothConnection(t){return!this.hasBluetooth||!this.board.bluetooth.setConnected(t)?!1:(this.record("bluetooth-connection",t),!0)}sendBluetooth(t){if(!this.hasBluetooth||typeof t!="string"||t.length>512)return 0;let s=this.board.bluetooth.receive(t);return s&&this.record("bluetooth-input",t),s}setPose(t,s=!0){if(!t||!tt(t.x,t.z)||!Gt(t.heading))throw new Error("Position must be on the arena.");Object.assign(this.drive,{x:t.x,z:t.z,heading:t.heading,left:0,right:0,progress:0,leftDistance:0,rightDistance:0}),s&&this.record("pose",{x:t.x,z:t.z,heading:t.heading}),this.sample()}sample(){let t=this.drive.readSensors(),s=t.map((i,n)=>{let a=rt(i.x,i.z,this.drive.surfaceStyle).whiteLine,o=tt(i.x,i.z)?a?i.idealValue:1-i.idealValue:0;return Ut(o,n,i.x,i.z,this.lights)});this.board.setSamples(s),this.drive.sensors=t.map((i,n)=>({x:i.x,z:i.z,detected:this.board.samples[n].detected,level:this.board.samples[n].level,raw:this.config.sensor==="analog"?s[n]:4095*this.board.samples[n].level}))}get running(){return this.state.startsWith("running-")}pause(){this.running&&(this.state="paused",this.drive.left=0,this.drive.right=0)}resume(){this.state==="paused"&&(this.state="running-"+this.vm.phase)}stop(t="stopped"){this.state=t,this.drive.left=0,this.drive.right=0,this.setButton(0,!1),this.setButton(1,!1),this.board.bluetooth.setConnected(!1)}tick(t){for(let s=0;s<t&&this.running;s++){if(this.board.now>=this.wake)try{for(let b=0;b<128;b++){let u=this.vm.execution.next();if(u.value?.wake!==void 0){this.wake=u.value.wake;break}}}catch(b){throw this.stop("error"),b}this.state="running-"+this.vm.phase;let[i,n]=this.board.motors(),a={x:this.drive.x,z:this.drive.z,heading:this.drive.heading,leftDistance:this.drive.leftDistance,rightDistance:this.drive.rightDistance};this.drive.integrateWheels(.001,i.speed,n.speed),this.board.now++,this.drive.time=this.board.now/1e3,tt(this.drive.x,this.drive.z)||(Object.assign(this.drive,a),this.stop("boundary")),this.sample();let o=this.drive.sensors[2],p=this.drive.course.nearest(o.x,o.z);this.drive.progress=p&&p.distance<.15?p.s/this.drive.course.length:null}}snapshot(){let{x:t,z:s,heading:i,left:n,right:a,leftDistance:o,rightDistance:p,time:b,progress:u,sensors:y}=this.drive;return{state:this.state,x:t,z:s,heading:i,left:n,right:a,leftDistance:o,rightDistance:p,time:b,progress:u,sensors:y,motors:this.board.motors(),pins:this.board.pinSnapshot(),watches:this.vm.watch(this.watches),bluetooth:this.hasBluetooth?this.board.bluetooth.snapshot():null}}};var C=null,Et=0,Xt=0,ue=0;function yt(r,t,s={}){self.postMessage({type:t,requestId:r.requestId,runId:Et,revision:Xt,sequence:++ue,...s})}function bt(r,t){yt(r,"snapshot",{snapshot:C.snapshot(),serial:C.board.drainSerial(),bluetooth:C.board.bluetooth.drain(),result:t})}self.onmessage=({data:r})=>{if(!(!r||!Number.isSafeInteger(r.runId)||!Number.isSafeInteger(r.requestId)))try{if(r.type==="validate"){ct(r.source,r.profile),yt(r,"validated",{sourceRevision:r.sourceRevision});return}if(r.type==="start"){if(C)throw new Error("Restart requires a new sketch session.");Et=r.runId,Xt=r.sourceRevision,C=new mt(r),bt(r);return}if(!C||Et!==r.runId)throw new Error("Sketch session is unavailable.");switch(r.type){case"tick":if(!Number.isInteger(r.steps)||r.steps<1||r.steps>100)throw new Error("Invalid time step.");C.tick(r.steps);break;case"pause":C.pause();break;case"resume":C.resume();break;case"pose":if(C.running)throw new Error("Pause the sketch before moving the car.");C.setPose(r.pose);break;case"lights":C.setLighting(r.lights);break;case"button":C.setButton(r.index,r.pressed);break;case"bluetooth-connect":bt(r,C.setBluetoothConnection(r.connected));return;case"bluetooth-send":bt(r,C.sendBluetooth(r.text));return;case"watches":if(!Array.isArray(r.names)||r.names.length>20||!r.names.every(t=>typeof t=="string"&&t.length<=80))throw new Error("Enter up to 20 short global variable names.");C.watches=r.names.slice();break;case"replay":yt(r,"replay",{data:{initial:C.initial,events:C.events,dropped:C.eventsDropped,durationMs:C.board.now}});return;default:throw new Error("Unknown sketch request.")}bt(r)}catch(t){r.type==="tick"&&C&&C.stop("error"),yt(r,"diagnostic",{diagnostic:{severity:"Error",line:t.line,column:t.column,message:t.message},snapshot:r.type==="tick"?C?.snapshot():void 0})}};})();
-`],{type:"text/javascript"}));try{this.worker=new Worker(e)}finally{URL.revokeObjectURL(e)}this.worker.onmessage=({data:t})=>{let n=this.pending.get(t?.requestId);n&&(this.pending.delete(t.requestId),clearTimeout(n.timeout),t.type==="diagnostic"?n.reject(Object.assign(new Error(t.diagnostic.message),t.diagnostic,{snapshot:t.snapshot})):t.runId!==this.runId&&t.type!=="validated"?n.reject(new Error("Unexpected sketch session response.")):n.resolve(t))},this.worker.onerror=t=>this.close(t.message||"The browser could not run the sketch worker."),this.worker.onmessageerror=()=>this.close("The sketch worker sent an unreadable response.")}request(e,t={}){if(this.closed)return Promise.reject(new Error(this.closed));if(this.pending.size>=32)return Promise.reject(new Error("Too many pending sketch operations."));let n=++this.requestId;return new Promise((s,r)=>{let a=setTimeout(()=>{this.close("The sketch worker did not respond. Restart the sketch to try again.")},5e3);this.pending.set(n,{resolve:s,reject:r,timeout:a});try{this.worker.postMessage({type:e,requestId:n,runId:this.runId,...t})}catch(o){this.close(o.message)}})}close(e="Sketch session ended."){if(!this.closed){this.closed=e,this.worker.terminate();for(let{reject:t,timeout:n}of this.pending.values())clearTimeout(n),t(new Error(e));this.pending.clear()}}};var Do=`// Motor test. Either sensor profile works. Place away from the edge.
-// LineMavericks \xB7 Arduino-ESP32 3.x
-const int PWMA = 2, AIN1 = 4, AIN2 = 16;
-const int PWMB = 19, BIN1 = 18, BIN2 = 5;
-const int STBY = 17;
-const int IR[5] = {25, 26, 27, 14, 12};
-
-void motorSetup() {
-  pinMode(AIN1, OUTPUT);
-  pinMode(AIN2, OUTPUT);
-  pinMode(BIN1, OUTPUT);
-  pinMode(BIN2, OUTPUT);
-  pinMode(STBY, OUTPUT);
-  digitalWrite(STBY, HIGH);
-  ledcAttach(PWMA, 5000, 8);
-  ledcAttach(PWMB, 5000, 8);
-  for (int i = 0; i < 5; i++) pinMode(IR[i], INPUT);
-}
-
-void wheels(int left, int right) {
-  digitalWrite(AIN1, left > 0);
-  digitalWrite(AIN2, left < 0);
-  digitalWrite(BIN1, right > 0);
-  digitalWrite(BIN2, right < 0);
-  ledcWrite(PWMA, constrain(abs(left), 0, 255));
-  ledcWrite(PWMB, constrain(abs(right), 0, 255));
-}
-
-void setup() {
-  Serial.begin(115200);
-  motorSetup();
-  Serial.println("Forward");
-  wheels(130, 130);
-  delay(700);
-  Serial.println("Stop");
-  wheels(0, 0);
-  delay(300);
-  Serial.println("Reverse");
-  wheels(-130, -130);
-  delay(400);
-  Serial.println("Turn in place");
-  wheels(85, -85);
-  delay(500);
-  digitalWrite(STBY, LOW);
-  Serial.println("Standby");
-}
-void loop() { delay(100); }
-`;var Y9=`// Digital comparator, dark = LOW. Start on Black solid / white background.
-// LineMavericks \xB7 Arduino-ESP32 3.x
-const int PWMA = 2, AIN1 = 4, AIN2 = 16;
-const int PWMB = 19, BIN1 = 18, BIN2 = 5;
-const int STBY = 17;
-const int IR[5] = {25, 26, 27, 14, 12};
-
-void motorSetup() {
-  pinMode(AIN1, OUTPUT);
-  pinMode(AIN2, OUTPUT);
-  pinMode(BIN1, OUTPUT);
-  pinMode(BIN2, OUTPUT);
-  pinMode(STBY, OUTPUT);
-  digitalWrite(STBY, HIGH);
-  ledcAttach(PWMA, 5000, 8);
-  ledcAttach(PWMB, 5000, 8);
-  for (int i = 0; i < 5; i++) pinMode(IR[i], INPUT);
-}
-
-void wheels(int left, int right) {
-  digitalWrite(AIN1, left > 0);
-  digitalWrite(AIN2, left < 0);
-  digitalWrite(BIN1, right > 0);
-  digitalWrite(BIN2, right < 0);
-  ledcWrite(PWMA, constrain(abs(left), 0, 255));
-  ledcWrite(PWMB, constrain(abs(right), 0, 255));
-}
-
-void follow() {
-  int sum = 0, count = 0;
-  for (int i = 0; i < 5; i++) {
-    if (digitalRead(IR[i]) == LOW) {
-      sum += i - 2;
-      count++;
-    }
-  }
-  if (count == 0 || count == 5) {
-    wheels(0, 0);
-  } else {
-    int turn = 35 * sum / count;
-    wheels(115 + turn, 115 - turn);
-  }
-}
-
-void setup() { motorSetup(); }
-void loop() {
-  follow();
-  delay(5);
-}
-`;var W9=`// Simulated analog, dark line on a white mat. Set a threshold for your lighting.
-// LineMavericks \xB7 Arduino-ESP32 3.x
-const int PWMA = 2, AIN1 = 4, AIN2 = 16;
-const int PWMB = 19, BIN1 = 18, BIN2 = 5;
-const int STBY = 17;
-const int IR[5] = {25, 26, 27, 14, 12};
-
-void motorSetup() {
-  pinMode(AIN1, OUTPUT);
-  pinMode(AIN2, OUTPUT);
-  pinMode(BIN1, OUTPUT);
-  pinMode(BIN2, OUTPUT);
-  pinMode(STBY, OUTPUT);
-  digitalWrite(STBY, HIGH);
-  ledcAttach(PWMA, 5000, 8);
-  ledcAttach(PWMB, 5000, 8);
-  for (int i = 0; i < 5; i++) pinMode(IR[i], INPUT);
-}
-
-void wheels(int left, int right) {
-  digitalWrite(AIN1, left > 0);
-  digitalWrite(AIN2, left < 0);
-  digitalWrite(BIN1, right > 0);
-  digitalWrite(BIN2, right < 0);
-  ledcWrite(PWMA, constrain(abs(left), 0, 255));
-  ledcWrite(PWMB, constrain(abs(right), 0, 255));
-}
-
-void follow() {
-  int sum = 0, count = 0;
-  for (int i = 0; i < 5; i++) {
-    if (analogRead(IR[i]) < 2400) {
-      sum += i - 2;
-      count++;
-    }
-  }
-  if (count == 0 || count == 5) {
-    wheels(0, 0);
-  } else {
-    int turn = 35 * sum / count;
-    wheels(115 + turn, 115 - turn);
-  }
-}
-
-void setup() { motorSetup(); }
-void loop() {
-  follow();
-  delay(5);
-}
-`;var q9=`// Simulated analog. Start with the sensor bar on a black solid line.
-// LineMavericks \xB7 Arduino-ESP32 3.x
-const int PWMA = 2, AIN1 = 4, AIN2 = 16;
-const int PWMB = 19, BIN1 = 18, BIN2 = 5;
-const int STBY = 17;
-const int IR[5] = {25, 26, 27, 14, 12};
-
-void motorSetup() {
-  pinMode(AIN1, OUTPUT);
-  pinMode(AIN2, OUTPUT);
-  pinMode(BIN1, OUTPUT);
-  pinMode(BIN2, OUTPUT);
-  pinMode(STBY, OUTPUT);
-  digitalWrite(STBY, HIGH);
-  ledcAttach(PWMA, 5000, 8);
-  ledcAttach(PWMB, 5000, 8);
-  for (int i = 0; i < 5; i++) pinMode(IR[i], INPUT);
-}
-
-void wheels(int left, int right) {
-  digitalWrite(AIN1, left > 0);
-  digitalWrite(AIN2, left < 0);
-  digitalWrite(BIN1, right > 0);
-  digitalWrite(BIN2, right < 0);
-  ledcWrite(PWMA, constrain(abs(left), 0, 255));
-  ledcWrite(PWMB, constrain(abs(right), 0, 255));
-}
-
-int threshold[5];
-int low[5], high[5];
-bool calibrated = false;
-
-void calibrate() {
-  calibrated = true;
-  Serial.println("Measuring five sensor ranges");
-  for (int i = 0; i < 5; i++) {
-    low[i] = 4095;
-    high[i] = 0;
-  }
-  // About one turn using the default 0.60 m/s motor model.
-  // A different speed or polarity changes the actual rotation.
-  wheels(70, -70);
-  unsigned long start = millis();
-  while ((unsigned long)(millis() - start) < 3400UL) {
-    for (int i = 0; i < 5; i++) {
-      int reading = analogRead(IR[i]);
-      low[i] = min(low[i], reading);
-      high[i] = max(high[i], reading);
-    }
-    delay(2);
-  }
-  wheels(0, 0);
-  for (int i = 0; i < 5; i++) {
-    if (high[i] - low[i] < 450) calibrated = false;
-    threshold[i] = (low[i] + high[i]) / 2;
-    Serial.print("Threshold: ");
-    Serial.println(threshold[i]);
-  }
-  if (calibrated) Serial.println("Calibration complete");
-  else Serial.println("Insufficient contrast. Place the car over a black line.");
-}
-
-void follow() {
-  int sum = 0, count = 0;
-  for (int i = 0; i < 5; i++) {
-    if (analogRead(IR[i]) < threshold[i]) {
-      sum += i - 2;
-      count++;
-    }
-  }
-  if (count == 0 || count == 5) {
-    wheels(0, 0);
-  } else {
-    int turn = 35 * sum / count;
-    wheels(115 + turn, 115 - turn);
-  }
-}
-
-void setup() {
-  Serial.begin(115200);
-  motorSetup();
-  calibrate();
-}
-void loop() {
-  if (calibrated) follow();
-  delay(5);
-}
-`;var X9=`// Simulated analog. CAL1 starts calibration. CAL2 toggles driving.
-// LineMavericks \xB7 Arduino-ESP32 3.x
-const int PWMA = 2, AIN1 = 4, AIN2 = 16;
-const int PWMB = 19, BIN1 = 18, BIN2 = 5;
-const int STBY = 17;
-const int IR[5] = {25, 26, 27, 14, 12};
-
-void motorSetup() {
-  pinMode(AIN1, OUTPUT);
-  pinMode(AIN2, OUTPUT);
-  pinMode(BIN1, OUTPUT);
-  pinMode(BIN2, OUTPUT);
-  pinMode(STBY, OUTPUT);
-  digitalWrite(STBY, HIGH);
-  ledcAttach(PWMA, 5000, 8);
-  ledcAttach(PWMB, 5000, 8);
-  for (int i = 0; i < 5; i++) pinMode(IR[i], INPUT);
-}
-
-void wheels(int left, int right) {
-  digitalWrite(AIN1, left > 0);
-  digitalWrite(AIN2, left < 0);
-  digitalWrite(BIN1, right > 0);
-  digitalWrite(BIN2, right < 0);
-  ledcWrite(PWMA, constrain(abs(left), 0, 255));
-  ledcWrite(PWMB, constrain(abs(right), 0, 255));
-}
-
-int threshold[5];
-int low[5], high[5];
-bool calibrated = false;
-
-void calibrate() {
-  calibrated = true;
-  Serial.println("Measuring five sensor ranges");
-  for (int i = 0; i < 5; i++) {
-    low[i] = 4095;
-    high[i] = 0;
-  }
-  // About one turn using the default 0.60 m/s motor model.
-  // A different speed or polarity changes the actual rotation.
-  wheels(70, -70);
-  unsigned long start = millis();
-  while ((unsigned long)(millis() - start) < 3400UL) {
-    for (int i = 0; i < 5; i++) {
-      int reading = analogRead(IR[i]);
-      low[i] = min(low[i], reading);
-      high[i] = max(high[i], reading);
-    }
-    delay(2);
-  }
-  wheels(0, 0);
-  for (int i = 0; i < 5; i++) {
-    if (high[i] - low[i] < 450) calibrated = false;
-    threshold[i] = (low[i] + high[i]) / 2;
-    Serial.print("Threshold: ");
-    Serial.println(threshold[i]);
-  }
-  if (calibrated) Serial.println("Calibration complete");
-  else Serial.println("Insufficient contrast. Place the car over a black line.");
-}
-
-void follow() {
-  int sum = 0, count = 0;
-  for (int i = 0; i < 5; i++) {
-    if (analogRead(IR[i]) < threshold[i]) {
-      sum += i - 2;
-      count++;
-    }
-  }
-  if (count == 0 || count == 5) {
-    wheels(0, 0);
-  } else {
-    int turn = 35 * sum / count;
-    wheels(115 + turn, 115 - turn);
-  }
-}
-
-const int CAL1 = 32, CAL2 = 33;
-bool enabled = false, last1 = false, last2 = false;
-
-void setup() {
-  Serial.begin(115200);
-  motorSetup();
-  pinMode(CAL1, INPUT_PULLUP);
-  pinMode(CAL2, INPUT_PULLUP);
-  Serial.println("Hold CAL1 to calibrate, then use CAL2 to drive");
-}
-void loop() {
-  bool pressed1 = digitalRead(CAL1) == LOW;
-  bool pressed2 = digitalRead(CAL2) == LOW;
-  if (pressed1 && !last1) {
-    enabled = false;
-    calibrate();
-  }
-  if (pressed2 && !last2 && calibrated) enabled = !enabled;
-  last1 = pressed1;
-  last2 = pressed2;
-  if (enabled && calibrated) follow();
-  else wheels(0, 0);
-  delay(20);
-}
+`],{type:"text/javascript"}));try{this.worker=new Worker(e)}finally{URL.revokeObjectURL(e)}this.worker.onmessage=({data:t})=>{let n=this.pending.get(t?.requestId);n&&(this.pending.delete(t.requestId),clearTimeout(n.timeout),t.type==="diagnostic"?n.reject(Object.assign(new Error(t.diagnostic.message),t.diagnostic,{snapshot:t.snapshot})):t.runId!==this.runId&&t.type!=="validated"?n.reject(new Error("Unexpected sketch session response.")):n.resolve(t))},this.worker.onerror=t=>this.close(t.message||"The browser could not run the sketch worker."),this.worker.onmessageerror=()=>this.close("The sketch worker sent an unreadable response.")}request(e,t={}){if(this.closed)return Promise.reject(new Error(this.closed));if(this.pending.size>=32)return Promise.reject(new Error("Too many pending sketch operations."));let n=++this.requestId;return new Promise((s,r)=>{let a=setTimeout(()=>{this.close("The sketch worker did not respond. Restart the sketch to try again.")},5e3);this.pending.set(n,{resolve:s,reject:r,timeout:a});try{this.worker.postMessage({type:e,requestId:n,runId:this.runId,...t})}catch(o){this.close(o.message)}})}close(e="Sketch session ended."){if(!this.closed){this.closed=e,this.worker.terminate();for(let{reject:t,timeout:n}of this.pending.values())clearTimeout(n),t(new Error(e));this.pending.clear()}}};var Do=`// Motor test. Either sensor profile works. Place away from the edge.\r
+// LineMavericks \xB7 Arduino-ESP32 3.x\r
+const int PWMA = 2, AIN1 = 4, AIN2 = 16;\r
+const int PWMB = 19, BIN1 = 18, BIN2 = 5;\r
+const int STBY = 17;\r
+const int IR[5] = {25, 26, 27, 14, 12};\r
+\r
+void motorSetup() {\r
+  pinMode(AIN1, OUTPUT);\r
+  pinMode(AIN2, OUTPUT);\r
+  pinMode(BIN1, OUTPUT);\r
+  pinMode(BIN2, OUTPUT);\r
+  pinMode(STBY, OUTPUT);\r
+  digitalWrite(STBY, HIGH);\r
+  ledcAttach(PWMA, 5000, 8);\r
+  ledcAttach(PWMB, 5000, 8);\r
+  for (int i = 0; i < 5; i++) pinMode(IR[i], INPUT);\r
+}\r
+\r
+void wheels(int left, int right) {\r
+  digitalWrite(AIN1, left > 0);\r
+  digitalWrite(AIN2, left < 0);\r
+  digitalWrite(BIN1, right > 0);\r
+  digitalWrite(BIN2, right < 0);\r
+  ledcWrite(PWMA, constrain(abs(left), 0, 255));\r
+  ledcWrite(PWMB, constrain(abs(right), 0, 255));\r
+}\r
+\r
+void setup() {\r
+  Serial.begin(115200);\r
+  motorSetup();\r
+  Serial.println("Forward");\r
+  wheels(130, 130);\r
+  delay(700);\r
+  Serial.println("Stop");\r
+  wheels(0, 0);\r
+  delay(300);\r
+  Serial.println("Reverse");\r
+  wheels(-130, -130);\r
+  delay(400);\r
+  Serial.println("Turn in place");\r
+  wheels(85, -85);\r
+  delay(500);\r
+  digitalWrite(STBY, LOW);\r
+  Serial.println("Standby");\r
+}\r
+void loop() { delay(100); }\r
+`;var Y9=`// Digital comparator, dark = LOW. Start on Black solid / white background.\r
+// LineMavericks \xB7 Arduino-ESP32 3.x\r
+const int PWMA = 2, AIN1 = 4, AIN2 = 16;\r
+const int PWMB = 19, BIN1 = 18, BIN2 = 5;\r
+const int STBY = 17;\r
+const int IR[5] = {25, 26, 27, 14, 12};\r
+\r
+void motorSetup() {\r
+  pinMode(AIN1, OUTPUT);\r
+  pinMode(AIN2, OUTPUT);\r
+  pinMode(BIN1, OUTPUT);\r
+  pinMode(BIN2, OUTPUT);\r
+  pinMode(STBY, OUTPUT);\r
+  digitalWrite(STBY, HIGH);\r
+  ledcAttach(PWMA, 5000, 8);\r
+  ledcAttach(PWMB, 5000, 8);\r
+  for (int i = 0; i < 5; i++) pinMode(IR[i], INPUT);\r
+}\r
+\r
+void wheels(int left, int right) {\r
+  digitalWrite(AIN1, left > 0);\r
+  digitalWrite(AIN2, left < 0);\r
+  digitalWrite(BIN1, right > 0);\r
+  digitalWrite(BIN2, right < 0);\r
+  ledcWrite(PWMA, constrain(abs(left), 0, 255));\r
+  ledcWrite(PWMB, constrain(abs(right), 0, 255));\r
+}\r
+\r
+void follow() {\r
+  int sum = 0, count = 0;\r
+  for (int i = 0; i < 5; i++) {\r
+    if (digitalRead(IR[i]) == LOW) {\r
+      sum += i - 2;\r
+      count++;\r
+    }\r
+  }\r
+  if (count == 0 || count == 5) {\r
+    wheels(0, 0);\r
+  } else {\r
+    int turn = 35 * sum / count;\r
+    wheels(115 + turn, 115 - turn);\r
+  }\r
+}\r
+\r
+void setup() { motorSetup(); }\r
+void loop() {\r
+  follow();\r
+  delay(5);\r
+}\r
+`;var W9=`// Simulated analog, dark line on a white mat. Set a threshold for your lighting.\r
+// LineMavericks \xB7 Arduino-ESP32 3.x\r
+const int PWMA = 2, AIN1 = 4, AIN2 = 16;\r
+const int PWMB = 19, BIN1 = 18, BIN2 = 5;\r
+const int STBY = 17;\r
+const int IR[5] = {25, 26, 27, 14, 12};\r
+\r
+void motorSetup() {\r
+  pinMode(AIN1, OUTPUT);\r
+  pinMode(AIN2, OUTPUT);\r
+  pinMode(BIN1, OUTPUT);\r
+  pinMode(BIN2, OUTPUT);\r
+  pinMode(STBY, OUTPUT);\r
+  digitalWrite(STBY, HIGH);\r
+  ledcAttach(PWMA, 5000, 8);\r
+  ledcAttach(PWMB, 5000, 8);\r
+  for (int i = 0; i < 5; i++) pinMode(IR[i], INPUT);\r
+}\r
+\r
+void wheels(int left, int right) {\r
+  digitalWrite(AIN1, left > 0);\r
+  digitalWrite(AIN2, left < 0);\r
+  digitalWrite(BIN1, right > 0);\r
+  digitalWrite(BIN2, right < 0);\r
+  ledcWrite(PWMA, constrain(abs(left), 0, 255));\r
+  ledcWrite(PWMB, constrain(abs(right), 0, 255));\r
+}\r
+\r
+void follow() {\r
+  int sum = 0, count = 0;\r
+  for (int i = 0; i < 5; i++) {\r
+    if (analogRead(IR[i]) < 2400) {\r
+      sum += i - 2;\r
+      count++;\r
+    }\r
+  }\r
+  if (count == 0 || count == 5) {\r
+    wheels(0, 0);\r
+  } else {\r
+    int turn = 35 * sum / count;\r
+    wheels(115 + turn, 115 - turn);\r
+  }\r
+}\r
+\r
+void setup() { motorSetup(); }\r
+void loop() {\r
+  follow();\r
+  delay(5);\r
+}\r
+`;var q9=`// Simulated analog. Start with the sensor bar on a black solid line.\r
+// LineMavericks \xB7 Arduino-ESP32 3.x\r
+const int PWMA = 2, AIN1 = 4, AIN2 = 16;\r
+const int PWMB = 19, BIN1 = 18, BIN2 = 5;\r
+const int STBY = 17;\r
+const int IR[5] = {25, 26, 27, 14, 12};\r
+\r
+void motorSetup() {\r
+  pinMode(AIN1, OUTPUT);\r
+  pinMode(AIN2, OUTPUT);\r
+  pinMode(BIN1, OUTPUT);\r
+  pinMode(BIN2, OUTPUT);\r
+  pinMode(STBY, OUTPUT);\r
+  digitalWrite(STBY, HIGH);\r
+  ledcAttach(PWMA, 5000, 8);\r
+  ledcAttach(PWMB, 5000, 8);\r
+  for (int i = 0; i < 5; i++) pinMode(IR[i], INPUT);\r
+}\r
+\r
+void wheels(int left, int right) {\r
+  digitalWrite(AIN1, left > 0);\r
+  digitalWrite(AIN2, left < 0);\r
+  digitalWrite(BIN1, right > 0);\r
+  digitalWrite(BIN2, right < 0);\r
+  ledcWrite(PWMA, constrain(abs(left), 0, 255));\r
+  ledcWrite(PWMB, constrain(abs(right), 0, 255));\r
+}\r
+\r
+int threshold[5];\r
+int low[5], high[5];\r
+bool calibrated = false;\r
+\r
+void calibrate() {\r
+  calibrated = true;\r
+  Serial.println("Measuring five sensor ranges");\r
+  for (int i = 0; i < 5; i++) {\r
+    low[i] = 4095;\r
+    high[i] = 0;\r
+  }\r
+  // About one turn using the default 0.60 m/s motor model.\r
+  // A different speed or polarity changes the actual rotation.\r
+  wheels(70, -70);\r
+  unsigned long start = millis();\r
+  while ((unsigned long)(millis() - start) < 3400UL) {\r
+    for (int i = 0; i < 5; i++) {\r
+      int reading = analogRead(IR[i]);\r
+      low[i] = min(low[i], reading);\r
+      high[i] = max(high[i], reading);\r
+    }\r
+    delay(2);\r
+  }\r
+  wheels(0, 0);\r
+  for (int i = 0; i < 5; i++) {\r
+    if (high[i] - low[i] < 450) calibrated = false;\r
+    threshold[i] = (low[i] + high[i]) / 2;\r
+    Serial.print("Threshold: ");\r
+    Serial.println(threshold[i]);\r
+  }\r
+  if (calibrated) Serial.println("Calibration complete");\r
+  else Serial.println("Insufficient contrast. Place the car over a black line.");\r
+}\r
+\r
+void follow() {\r
+  int sum = 0, count = 0;\r
+  for (int i = 0; i < 5; i++) {\r
+    if (analogRead(IR[i]) < threshold[i]) {\r
+      sum += i - 2;\r
+      count++;\r
+    }\r
+  }\r
+  if (count == 0 || count == 5) {\r
+    wheels(0, 0);\r
+  } else {\r
+    int turn = 35 * sum / count;\r
+    wheels(115 + turn, 115 - turn);\r
+  }\r
+}\r
+\r
+void setup() {\r
+  Serial.begin(115200);\r
+  motorSetup();\r
+  calibrate();\r
+}\r
+void loop() {\r
+  if (calibrated) follow();\r
+  delay(5);\r
+}\r
+`;var X9=`// Simulated analog. CAL1 starts calibration. CAL2 toggles driving.\r
+// LineMavericks \xB7 Arduino-ESP32 3.x\r
+const int PWMA = 2, AIN1 = 4, AIN2 = 16;\r
+const int PWMB = 19, BIN1 = 18, BIN2 = 5;\r
+const int STBY = 17;\r
+const int IR[5] = {25, 26, 27, 14, 12};\r
+\r
+void motorSetup() {\r
+  pinMode(AIN1, OUTPUT);\r
+  pinMode(AIN2, OUTPUT);\r
+  pinMode(BIN1, OUTPUT);\r
+  pinMode(BIN2, OUTPUT);\r
+  pinMode(STBY, OUTPUT);\r
+  digitalWrite(STBY, HIGH);\r
+  ledcAttach(PWMA, 5000, 8);\r
+  ledcAttach(PWMB, 5000, 8);\r
+  for (int i = 0; i < 5; i++) pinMode(IR[i], INPUT);\r
+}\r
+\r
+void wheels(int left, int right) {\r
+  digitalWrite(AIN1, left > 0);\r
+  digitalWrite(AIN2, left < 0);\r
+  digitalWrite(BIN1, right > 0);\r
+  digitalWrite(BIN2, right < 0);\r
+  ledcWrite(PWMA, constrain(abs(left), 0, 255));\r
+  ledcWrite(PWMB, constrain(abs(right), 0, 255));\r
+}\r
+\r
+int threshold[5];\r
+int low[5], high[5];\r
+bool calibrated = false;\r
+\r
+void calibrate() {\r
+  calibrated = true;\r
+  Serial.println("Measuring five sensor ranges");\r
+  for (int i = 0; i < 5; i++) {\r
+    low[i] = 4095;\r
+    high[i] = 0;\r
+  }\r
+  // About one turn using the default 0.60 m/s motor model.\r
+  // A different speed or polarity changes the actual rotation.\r
+  wheels(70, -70);\r
+  unsigned long start = millis();\r
+  while ((unsigned long)(millis() - start) < 3400UL) {\r
+    for (int i = 0; i < 5; i++) {\r
+      int reading = analogRead(IR[i]);\r
+      low[i] = min(low[i], reading);\r
+      high[i] = max(high[i], reading);\r
+    }\r
+    delay(2);\r
+  }\r
+  wheels(0, 0);\r
+  for (int i = 0; i < 5; i++) {\r
+    if (high[i] - low[i] < 450) calibrated = false;\r
+    threshold[i] = (low[i] + high[i]) / 2;\r
+    Serial.print("Threshold: ");\r
+    Serial.println(threshold[i]);\r
+  }\r
+  if (calibrated) Serial.println("Calibration complete");\r
+  else Serial.println("Insufficient contrast. Place the car over a black line.");\r
+}\r
+\r
+void follow() {\r
+  int sum = 0, count = 0;\r
+  for (int i = 0; i < 5; i++) {\r
+    if (analogRead(IR[i]) < threshold[i]) {\r
+      sum += i - 2;\r
+      count++;\r
+    }\r
+  }\r
+  if (count == 0 || count == 5) {\r
+    wheels(0, 0);\r
+  } else {\r
+    int turn = 35 * sum / count;\r
+    wheels(115 + turn, 115 - turn);\r
+  }\r
+}\r
+\r
+const int CAL1 = 32, CAL2 = 33;\r
+bool enabled = false, last1 = false, last2 = false;\r
+\r
+void setup() {\r
+  Serial.begin(115200);\r
+  motorSetup();\r
+  pinMode(CAL1, INPUT_PULLUP);\r
+  pinMode(CAL2, INPUT_PULLUP);\r
+  Serial.println("Hold CAL1 to calibrate, then use CAL2 to drive");\r
+}\r
+void loop() {\r
+  bool pressed1 = digitalRead(CAL1) == LOW;\r
+  bool pressed2 = digitalRead(CAL2) == LOW;\r
+  if (pressed1 && !last1) {\r
+    enabled = false;\r
+    calibrate();\r
+  }\r
+  if (pressed2 && !last2 && calibrated) enabled = !enabled;\r
+  last1 = pressed1;\r
+  last2 = pressed2;\r
+  if (enabled && calibrated) follow();\r
+  else wheels(0, 0);\r
+  delay(20);\r
+}\r
 `;var K9={motor:{source:Do,sensor:"digital",style:"black-solid"},digital:{source:Y9,sensor:"digital",style:"black-solid"},fixed:{source:W9,sensor:"analog",style:"black-solid"},spin:{source:q9,sensor:"analog",style:"black-solid"},buttons:{source:X9,sensor:"analog",style:"black-solid"}},Q9="linemavericks.sketch.draft.v1",kd=131072,Gd={editing:"Ready to validate or run",validating:"Validating\u2026",ready:"Sketch validated",starting:"Starting sketch\u2026","running-setup":"Running setup()","running-loop":"Running loop()",pausing:"Pausing\u2026",paused:"Sketch paused",stopped:"Sketch stopped",boundary:"Arena boundary reached",error:"Sketch error"};function J9(i,e,t){let n=URL.createObjectURL(new Blob([i],{type:t})),s=document.createElement("a");s.href=n,s.download=e,s.click(),setTimeout(()=>URL.revokeObjectURL(n),1e3)}function Z9(i,e){let t=r0=>i.querySelector("#"+r0),n=t("sketchSource"),s=t("sketchLines"),r=t("arenaController"),a=t("sketchProfile"),o=t("sketchSensor"),l=t("sketchSerial"),c=null,h=null,u="editing",d=null,p=0,g=-1,y="",f=null,m=!1,b=0,A=!1,v=0,I=null,T=null,x=null,E=!1,H=!1,L=!1,B=()=>r.value==="sketch",V=()=>u.startsWith("running-")||["starting","pausing"].includes(u),O=(r0,u0)=>{let C=t(r0);C.textContent!==u0&&(C.textContent=u0)},D=[a,o,t("sketchComparator"),t("sketchPolarity"),t("sketchLeftPolarity"),t("sketchRightPolarity"),t("sketchMaxSpeed")],X=()=>({profile:a.value,sensor:o.value,threshold:Number(t("sketchComparator").value),darkHigh:t("sketchPolarity").value==="high",maxSpeed:Number(t("sketchMaxSpeed").value),polarity:[Number(t("sketchLeftPolarity").value),Number(t("sketchRightPolarity").value)]}),Q=()=>t("sketchWatch").value.trim().split(/[\s,]+/).filter(Boolean).slice(0,20);function q(r0){u=r0,p0(),e.state({state:u,busy:V(),latest:d})}function p0(){O("sketchStatus",m?"Validating draft\u2026":Gd[u]??u),O("sketchDraftStatus",g!==-1&&g!==p?"Unapplied changes \xB7 restart to use this draft":""),O("sketchSensorHelp",o.value==="digital"?"Comparator setting is an assumption. Analog reads return only the digital rail levels.":"Simulated 12-bit reflectance. Check your board before relying on analog output in hardware."),t("sketchValidate").disabled=m,t("sketchRun").disabled=V()||u==="paused",t("sketchPause").disabled=!u.startsWith("running-")&&u!=="paused",O("sketchPause",u==="paused"?"Resume":"Pause"),t("sketchStop").disabled=!c,t("sketchRestart").disabled=!B()||["starting","pausing"].includes(u),t("sketchReplay").disabled=!d||!c;let r0=d?.bluetooth;t("sketchBluetooth").hidden=!r0;let u0=c&&(u.startsWith("running-")||u==="paused")&&!L;t("sketchBtConnect").disabled=!u0||!r0?.name,t("sketchBtSend").disabled=!u0||!r0?.connected,O("sketchBtConnect",r0?.connected?"Disconnect virtual client":"Connect virtual client");let C=r0?.connected?"connected":"waiting for virtual client";O("sketchBtStatus",r0?.name?r0.name+" \xB7 "+C:"Waiting for BluetoothSerial.begin()"),t("sketchUseExampleArena").disabled=!t("sketchExample").value;for(let R0 of D)R0.disabled=V()||u==="paused";for(let R0 of["sketchCal1","sketchCal2"])t(R0).disabled=!u.startsWith("running-")}function Z(){s.textContent=Array.from({length:n.value.split(`
 `).length},(r0,u0)=>u0+1).join(`
 `),s.scrollTop=n.scrollTop}function l0(){p++,!c&&u==="ready"&&q("editing"),Z(),p0();try{localStorage.setItem(Q9,n.value)}catch{}}function c0(r0){let u0=t("sketchDiagnostics"),C=document.createElement("li");if(r0.line){let R0=document.createElement("button");R0.textContent="Error \xB7 line "+r0.line+", column "+r0.column,R0.addEventListener("click",()=>{let k0=0;for(let ye=1;ye<r0.line;ye++){let W0=n.value.indexOf(`
