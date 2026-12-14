@@ -23,6 +23,25 @@ const tick=(r,ms,batch=33)=>{
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const motorSetup=example('motor-test').split('void setup()')[0];
 
+test('sensor logger prints five analog readings per row and leaves the motors in standby',()=>{
+  const r=run(example('sensor-logger'),'black-solid',{sensor:'analog'});
+  const initial=r.snapshot();
+  tick(r,600);
+  const [header,...rows]=serial(r).trim().split('\n');
+  assert.equal(header,'ms,S0,S1,S2,S3,S4');
+  assert.equal(rows.length,2);
+  const [first,second]=rows.map(row=>{
+    assert.match(row,/^\d+(,\d+){5}$/);
+    return row.split(',').map(Number);
+  });
+  const interval=second[0]-first[0];
+  assert.ok(interval>=500&&interval<=505);
+  assert.deepEqual(first.slice(1),initial.sensors.map(sensor=>sensor.raw));
+  assert.ok(first[3]<first[1]&&first[3]<first[5]);
+  assert.ok(r.board.motors().every(motor=>motor.state==='Standby'));
+  assert.equal(distance(initial,r.drive),0);
+});
+
 test('zero sketch motor output leaves the car still on every course including Dextron',()=>{
   for(const style of STYLES){
     const r=run('void setup() {} void loop() { delay(10); }',style);

@@ -15,6 +15,7 @@ To try a supplied follower, choose an example, click **Load example**, then **Us
 | Example | Sensor profile | What to look for |
 | --- | --- | --- |
 | [Motor test](robot-3d-source/sketch/motor-test.ino) | Either | Forward, stop, reverse, in-place turn, then standby |
+| [Analog sensor logger](robot-3d-source/sketch/sensor-logger.ino) | Simulated analog | Prints a CSV header and all five raw readings at roughly half-second intervals while the car stays still |
 | [Digital follower](robot-3d-source/sketch/digital-follower.ino) | Digital comparator, dark LOW | Drives using GPIO reads without a calibration routine |
 | [Fixed threshold](robot-3d-source/sketch/fixed-threshold.ino) | Simulated analog | Uses a fixed raw threshold of 2400 |
 | [Setup calibration](robot-3d-source/sketch/spin-calibration.ino) | Simulated analog | Spins under PWM and reports five thresholds before following |

@@ -1,5 +1,6 @@
 import {SketchClient} from './client.js';
 import motor from './motor-test.ino';
+import sensors from './sensor-logger.ino';
 import digital from './digital-follower.ino';
 import fixed from './fixed-threshold.ino';
 import spin from './spin-calibration.ino';
@@ -7,6 +8,7 @@ import buttons from './button-calibration.ino';
 
 const examples = {
   motor:{source:motor,sensor:'digital',style:'black-solid'},
+  sensors:{source:sensors,sensor:'analog',style:'black-solid'},
   digital:{source:digital,sensor:'digital',style:'black-solid'},
   fixed:{source:fixed,sensor:'analog',style:'black-solid'},
   spin:{source:spin,sensor:'analog',style:'black-solid'},

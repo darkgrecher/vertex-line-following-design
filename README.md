@@ -6,6 +6,8 @@
 
 ![LineMavericks showing the assembled ESP32 robot, its wiring, and the build controls](docs/linemavericks-preview.png)
 
+[Watch the demo](https://darkgrecher.github.io/vertex-line-following-design/docs/linemavericks-demo.mp4) · [Try the guided lab](docs/line-following-lab.md) · [Changelog](CHANGELOG.md)
+
 ## Try it
 
 1. In **Car build**, drag to orbit, click a component to inspect it, or use the separation sliders for an exploded view. Open **Connections** for the GPIO map and **Pin labels** for board diagrams.
@@ -13,6 +15,10 @@
 3. Open **Code** to try your own `.ino` sketch. For a ready-to-run example, select **Digital follower · no calibration**, then choose **Load example**, **Use example arena**, and **Run sketch**.
 
 The sketch editor includes a Serial Monitor, virtual Bluetooth Serial, sensor and GPIO activity, and variable watches. The simulator models a fixed ESP32, TB6612FNG motor driver, and five-sensor robot with a supported subset of Arduino C++ and selected Arduino-ESP32 2.x and 3.x APIs. The [simulator guide](ARDUINO-SIMULATOR.md) covers the pin map, sample sketches, supported APIs, and simulation limits.
+
+## Use it in a robotics lab
+
+The [guided lab](docs/line-following-lab.md) walks students through measuring dark-line contrast, varying ambient IR, and changing steering behavior. It uses the bundled **Analog sensor logger** and **Digital follower** examples. If you try it in a class, club, or personal project, share your experience through the [lab feedback form](https://github.com/darkgrecher/vertex-line-following-design/issues/new?template=lab-feedback.md).
 
 ## Run offline
 
@@ -30,11 +36,11 @@ npm test
 npm run preview
 ```
 
-The build writes `line-following-car-3d.html` to the repository root. The preview serves it at `http://127.0.0.1:8123`. The 3D viewer and arena live in `robot-3d-source/`, and the sketch editor, interpreter, and example `.ino` files live in `robot-3d-source/sketch/`.
+The build writes `line-following-car-3d.html` to the repository root. The preview serves it at `http://127.0.0.1:8123`. See the [architecture guide](docs/architecture.md) for the renderer, sketch worker, and simulation loop.
 
 ## Contributing
 
-Open an [issue](https://github.com/darkgrecher/vertex-line-following-design/issues) for bugs or feature ideas. For simulator bugs, include your browser, the arena or sensor profile, and a small sketch that reproduces the issue. For pull requests, edit the source, run the tests, and rebuild the standalone HTML when the app changes.
+Open an [issue](https://github.com/darkgrecher/vertex-line-following-design/issues) for bugs or feature ideas. For simulator bugs, include your browser, the arena or sensor profile, and a small sketch that reproduces the issue. For pull requests, edit the source, run the tests, and rebuild the standalone HTML when the app changes. The [Build and test workflow](https://github.com/darkgrecher/vertex-line-following-design/actions/workflows/ci.yml) runs those checks on pushes to `main` and on pull requests.
 
 ## License
 
